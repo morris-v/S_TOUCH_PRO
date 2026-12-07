@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S_TOUCH_PRO · keep your Bose® SoundTouch® speakers working after the cloud</title>
+<meta name="description" content="S_TOUCH_PRO is a small ESP32 that takes over the cloud role for Bose® SoundTouch® speakers on your home network: presets, Spotify, internet radio, alarms and multiroom keep working.">
+<style>
+:root{--bg:#030605;--card:#070b09;--green:#00ff66;--cyan:#00e5ff;--red:#ff3b4e;--amber:#ffb000;--border:rgba(0,255,102,.22);--main:#d3dfd8;--muted:#8fa096;--dim:#607267;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(circle at 50% 0%,rgba(0,229,255,.08) 0%,transparent 55%),linear-gradient(rgba(0,255,102,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,102,.045) 1px,transparent 1px);
+  background-size:100% 100%,28px 28px,28px 28px;background-attachment:fixed;color:var(--main);font-family:var(--sans);line-height:1.6;padding:34px 16px 40px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-family:var(--mono);font-size:clamp(32px,7vw,52px);letter-spacing:5px;color:var(--red);text-align:center;text-shadow:0 0 14px rgba(255,59,78,.45)}
+.sub{font-family:var(--mono);text-align:center;color:var(--cyan);letter-spacing:2px;font-weight:700;margin:8px 0 26px;text-transform:uppercase;font-size:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}
+h2{font-family:var(--mono);font-size:14px;letter-spacing:1.5px;color:#fff;margin-bottom:10px;text-transform:uppercase}
+p,li{font-size:14px}
+ul{margin-left:20px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:620px){.btns{grid-template-columns:1fr}}
+.btns a{display:block;text-align:center;text-decoration:none;font-family:var(--mono);font-weight:800;letter-spacing:1.5px;padding:15px 10px;border-radius:8px;border:2px solid var(--green);color:var(--green);background:#070e0a}
+.btns a.alt{border-color:var(--cyan);color:var(--cyan)}
+.btns a:hover{background:var(--green);color:#000}
+.btns a.alt:hover{background:var(--cyan)}
+.legal{font-size:12px;color:var(--dim);text-align:center;line-height:1.6}
+.legal a{color:var(--muted)}
+b{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>S_TOUCH_PRO</h1>
+  <div class="sub">Keep your Bose® SoundTouch® ecosystem alive</div>
+  <p style="text-align:center;font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:3px;color:var(--green);margin:-14px 0 24px">LOCAL FIRST · PRESS &amp; PLAY</p>
+  <p style="text-align:center;font-size:12px;color:var(--dim);margin:-18px 0 22px">Independent project · not affiliated with Bose Corporation</p>
+
+  <div class="btns">
+    <a href="flash/">⚡ INSTALL ON AN ESP32</a>
+    <a class="alt" href="https://github.com/morris-v/S_TOUCH_PRO/blob/main/MANUAL.md">📖 USER MANUAL</a>
+    <a class="alt" href="https://github.com/morris-v/S_TOUCH_PRO">💻 SOURCE CODE</a>
+  </div>
+
+  <div class="card">
+    <h2>What it is</h2>
+    <p>S_TOUCH_PRO is firmware for a small ESP32 board (about the size of a thumb) that lives on your home Wi-Fi and gives Bose® SoundTouch® speakers back the services they used to get from the internet:
+    the six preset buttons, Spotify, internet radio, alarms, multiroom groups and more. Everything runs locally, inside your home.</p>
+  </div>
+
+  <div class="card">
+    <h2>LOCAL FIRST</h2>
+    <p>The whole ecosystem is run from inside your home. Your speakers' server, accounts, presets, settings and logs live on the ESP32 on your own network, never on a server outside. There is no project cloud in between: the speakers only go out to the internet to fetch the music itself (Spotify and radio streams), exactly as before.</p>
+  </div>
+
+  <div class="card">
+    <h2>PRESS &amp; PLAY</h2>
+    <p>No need to take out your phone, turn on your computer or open Spotify. <b>Just press &amp; play.</b></p>
+    <p>Your six preset buttons come back to life, just as they used to work: press one and the speaker plays it by itself, at once.
+      And the classic <b>3 SECONDS TO BEEP &amp; STORE</b> is back too: hold a preset for 3 seconds while something plays, hear the beep, and it is saved on that button and shared with every speaker in the house.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your SoundTouch speakers, back to life</h2>
+    <ul>
+      <li><b>Minimal cost:</b> a 3 to 5 USD board. No PC, no phone and no other device has to stay on.</li>
+      <li><b>Works 24 hours a day</b> using well under 1 W, less than 1 kWh a month: about the same as a phone charger left plugged in.</li>
+      <li><b>No maintenance:</b> it starts on its own within seconds after a power cut and picks up where it left off.</li>
+      <li><b>A complete WebApp</b> in your phone or computer browser: presets, Spotify, radio, alarms, multiroom groups and settings. Nothing to install.</li>
+      <li><b>100% compatible with the original Bose® SoundTouch® app:</b> you can keep using it. The two work side by side, independently, and neither one affects the other.</li>
+      <li><b>Nothing is installed on your speakers or phones.</b> The speakers keep their factory firmware.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <p>Instead of a box that keeps sending commands to the speakers, S_TOUCH_PRO lets <b>each speaker do its own work, the way it did when the original cloud was online</b>.</p>
+    <ul>
+      <li>The ESP32 answers the requests a speaker normally sends to its cloud server (account, presets, sources, Spotify token), on your local network.</li>
+      <li>Each speaker is pointed to that local server once, through the speaker's own server-address setting. From then on it uses its <b>native presets</b> and its own Spotify module, by itself.</li>
+      <li>The ESP32 does not send play commands and the audio never passes through it. Each speaker already has its own Spotify client (Spotify eSDK) and its own internet-radio player, and it plays by itself.</li>
+      <li>A preset button press is handled by the speaker. The ESP32 only steps in to help (for example after a power cut) and to offer a WebApp with extras.</li>
+    </ul>
+    <p>The speakers keep their factory firmware. Nothing is flashed or modified on them, and the change can be undone from the WebApp at any time (back to factory settings).</p>
+  </div>
+
+  <div class="card">
+    <h2>What you need</h2>
+    <ul>
+      <li>An <b>ESP32-C3 SuperMini</b> or an <b>ESP32-S3</b> board (a few dollars online) and a USB cable.</li>
+      <li>A computer with Chrome or Edge to flash it from this site.</li>
+      <li>A 2.4 GHz Wi-Fi network shared with your speakers.</li>
+      <li>For Spotify: a Spotify Premium account and a free Spotify developer app (the manual explains it step by step).</li>
+    </ul>
+    <p><b>For about 3 to 5 USD you get your own SoundTouch server</b>, as Bose ran in the cloud before the shutdown: minimal power use (well under 1 W), 100% independent (no PC, phone or other device has to stay on), no maintenance, and it is back up within seconds after a power cut.
+      Search for "ESP32-C3 SuperMini" on <a href="https://www.aliexpress.com/w/wholesale-esp32-c3-supermini.html">AliExpress</a> or <a href="https://www.amazon.com/s?k=esp32-c3+supermini">Amazon</a> (prices vary by store and country).</p>
+  </div>
+
+  <div class="card">
+    <h2>Spotify sign-in</h2>
+    <p>The Spotify sign-in uses this site only as a bridge: <a href="callback.html" style="color:var(--cyan)">callback.html</a> receives the one-time code from Spotify and passes it straight to your S_TOUCH_PRO on your home network.
+    Nothing is stored or logged here. The code is exchanged for tokens by your ESP32 itself, and tokens never leave your home.</p>
+  </div>
+
+  <p class="legal">
+    S_TOUCH_PRO is an independent, non-commercial project developed by <a href="https://github.com/morris-v">morris-v</a>.<br>
+    Bose does not in any way endorse, approve of, or sponsor it. See the <a href="https://github.com/morris-v/S_TOUCH_PRO/blob/main/EULA.md">EULA</a>.<br>
+    Bose and SoundTouch are trademarks of Bose Corporation. Spotify is a trademark of Spotify AB. Names are used only to describe compatibility.<br>
+    Open source under the MIT license. Provided as is, without warranty. Use it at your own risk.
+  </p>
+</div>
+</body>
+</html>

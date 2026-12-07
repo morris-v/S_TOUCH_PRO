@@ -1,0 +1,23 @@
+# Build output
+build/
+firmware/**/build/
+*.elf
+*.map
+
+# Binaries: only the release images under docs/firmware are published
+*.bin
+!docs/firmware/*.bin
+
+# Private data and exports (never publish)
+*_PRIVADO*
+*PRIVATE*
+server_nvs_clone*.json
+*nvs*.json
+secrets.h
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/

@@ -1,0 +1,8 @@
+{
+  "name": "S_TOUCH_PRO for ESP32-S3",
+  "version": "V15.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [ { "path": "../firmware/S_TOUCH_PRO_ESP32S3.bin", "offset": 0 } ] }
+  ]
+}

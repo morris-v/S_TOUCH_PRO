@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>S_TOUCH_PRO · Spotify sign-in</title>
+<style>
+  body{margin:0;background:#000;color:#ddd;font-family:ui-monospace,Menlo,Consolas,monospace;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+  .box{max-width:520px;width:100%;border:1px solid #1db954;border-radius:8px;padding:22px;background:#050f08;box-shadow:0 0 18px rgba(29,185,84,.25)}
+  h1{font-size:16px;color:#1db954;margin:0 0 12px;letter-spacing:1px}
+  p{font-size:13px;line-height:1.5}
+  .err{color:#ff5566}
+  a.btn{display:inline-block;margin-top:10px;padding:10px 16px;border:1px solid #1db954;color:#1db954;text-decoration:none;border-radius:4px;font-weight:bold}
+  code{color:#7fdbff;word-break:break-all}
+  small{color:#888}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>S_TOUCH_PRO · SPOTIFY SIGN-IN</h1>
+  <p id="msg">Sending the sign-in back to your S_TOUCH_PRO…</p>
+  <div id="manual" style="display:none">
+    <p>If nothing happens, make sure this phone or computer is on the <b>same Wi-Fi</b> as your S_TOUCH_PRO and tap:</p>
+    <a class="btn" id="go" href="#">CONTINUE TO MY S_TOUCH_PRO</a>
+  </div>
+  <p><small>This page only passes the one-time Spotify code to the device on your home network. It does not store, log or send anything anywhere else. The code is exchanged for tokens by your S_TOUCH_PRO itself.</small></p>
+</div>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  function fail(t) { msg.className = 'err'; msg.textContent = t; }
+  function b64urlDecode(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    try { return atob(s); } catch (e) { return ''; }
+  }
+  var q = new URLSearchParams(window.location.search);
+  var state = q.get('state') || '';
+  var code = q.get('code') || '';
+  var error = q.get('error') || '';
+  var decoded = b64urlDecode(state);
+  var origin = decoded.split('|')[0];
+
+  // Only local device addresses are accepted: http://<private IPv4> or http://<name>.local
+  var privIp = /^http:\/\/(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d{1,5})?$/;
+  var mdns = /^http:\/\/[a-z0-9-]{1,63}\.local(:\d{1,5})?$/i;
+  if (!state || !(privIp.test(origin) || mdns.test(origin))) {
+    fail('This sign-in did not start from an S_TOUCH_PRO on your network. Open your S_TOUCH_PRO WebApp and start the Spotify sign-in from the gear menu.');
+    return;
+  }
+  if (!code && !error) { fail('Spotify did not return a code. Start the sign-in again from your S_TOUCH_PRO WebApp.'); return; }
+
+  var target = origin + '/spotify_callback?' +
+    (error ? 'error=' + encodeURIComponent(error) : 'code=' + encodeURIComponent(code)) +
+    '&state=' + encodeURIComponent(state);
+
+  // Clear the code from this page's address and history before leaving.
+  try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  document.getElementById('go').href = target;
+  document.getElementById('manual').style.display = 'block';
+  if (error) msg.textContent = 'Spotify reported: ' + error + '. Returning to your S_TOUCH_PRO…';
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>

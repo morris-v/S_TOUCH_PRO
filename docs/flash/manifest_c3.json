@@ -1,0 +1,8 @@
+{
+  "name": "S_TOUCH_PRO for ESP32-C3 SuperMini",
+  "version": "V15.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    { "chipFamily": "ESP32-C3", "parts": [ { "path": "../firmware/S_TOUCH_PRO_ESP32C3_SuperMini.bin", "offset": 0 } ] }
+  ]
+}

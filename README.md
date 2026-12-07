@@ -1,5 +1,7 @@
 # S_TOUCH_PRO
 
+![S_TOUCH_PRO: keep your Bose SoundTouch ecosystem alive. LOCAL FIRST, PRESS & PLAY.](docs/social.png)
+
 **Keep your Bose® SoundTouch® ecosystem alive: your speakers keep working on their own after the end of the cloud service, with a small ESP32 on your home network.**
 
 *Works with Bose® SoundTouch® 10, 20, 30, Portable, Wave and other SoundTouch Wi-Fi models. Independent project, not affiliated with Bose Corporation.*

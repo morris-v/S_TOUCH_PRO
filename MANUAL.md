@@ -41,7 +41,7 @@ You need:
 | Wi-Fi | 2.4 GHz. The board and the speakers must be on the same network. |
 | Spotify (optional) | Spotify Premium, plus a free app at developer.spotify.com (see section 5). |
 
-Supported speakers are the SoundTouch family on Wi-Fi (for example SoundTouch 10, 20, 30, Portable, Wave and the SoundTouch-based home theatre models). The OLED clock only exists on models with a display.
+Supported speakers are the SoundTouch family on Wi-Fi (for example SoundTouch 10, 20, 30, Portable, Wave, the SoundTouch Wireless Link adapter and the SoundTouch-based home theatre models). The OLED clock only exists on models with a display.
 
 ## 2. Install the firmware
 

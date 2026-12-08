@@ -4,7 +4,7 @@
 
 **Keep your Bose® SoundTouch® ecosystem alive: your speakers keep working on their own after the end of the cloud service, with a small ESP32 on your home network.**
 
-*Works with Bose® SoundTouch® 10, 20, 30, Portable, Wave and other SoundTouch Wi-Fi models. Independent project, not affiliated with Bose Corporation.*
+*Works with Bose® SoundTouch® 10, 20, 30, Portable, Wave, the SoundTouch Wireless Link adapter and other SoundTouch Wi-Fi models. Independent project, not affiliated with Bose Corporation.*
 
 [⚡ Web installer](https://morris-v.github.io/S_TOUCH_PRO/flash/) · [📖 User manual](MANUAL.md) · [🌐 Project page](https://morris-v.github.io/S_TOUCH_PRO/)
 
@@ -52,7 +52,7 @@ Your six preset buttons come back to life, just as they used to work: press one 
 </tr>
 <tr>
 <td><img src="docs/media/webapp-spotify-radio.gif" alt="Switching from Spotify to a radio preset from the WebApp on a computer"><br><b>From your computer.</b> Switch from Spotify to a radio preset in the WebApp.</td>
-<td><i>Recorded with an earlier version, whose WebApp labels were in Spanish. The current WebApp is in English.</i></td>
+<td align="center"><img src="docs/media/webapp-multiroom.png" width="150" alt="The S_TOUCH_PRO WebApp with a multiroom zone: presets, now playing, sources, group volume and the speaker list"><br><b>The WebApp.</b> A multiroom zone of two speakers.</td>
 </tr>
 </table>
 

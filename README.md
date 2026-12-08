@@ -95,8 +95,10 @@ An ESP32-C3 SuperMini costs about **3 to 5 USD** (search for "ESP32-C3 SuperMini
 1. **Flash**: open the [web installer](https://morris-v.github.io/S_TOUCH_PRO/flash/), choose your board, click *Connect & install*.
 2. **Wi-Fi**: join the `S_TOUCH_PRO_Setup` network with your phone, choose your home Wi-Fi and its password.
 3. **Open** `http://soundtouch.local` (or the board IP).
-4. **Spotify**: create an app at developer.spotify.com with Redirect URI
-   `https://morris-v.github.io/S_TOUCH_PRO/callback.html`, paste its Client ID in *Settings > Spotify options*, click *Link*.
+4. **Spotify**: create an app at developer.spotify.com (Premium account) with Redirect URI
+   `https://morris-v.github.io/S_TOUCH_PRO/callback.html` and *Web API* ticked, **add your own Spotify email in its
+   *User Management* tab** (otherwise Spotify answers 403), then paste its Client ID in *Settings > Spotify options*
+   and click *Link*. No Client Secret is needed.
 5. **Speakers**: in *Settings > Mode & speakers*, prepare or re-point each speaker (each restarts once).
 
 The full walkthrough is in the [manual](MANUAL.md).

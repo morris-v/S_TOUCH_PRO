@@ -3,7 +3,7 @@
 const char html_stpro[] PROGMEM = R"rawliteral(
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -202,8 +202,8 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
   <span id="lbl_guide_pulse_txt">📖 QUESTIONS? CHECK THE MANUAL &amp; SPOTIFY GUIDE</span>
 </button>
 <div style="font-size:10px; color:#888; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; background:#000; border:1px solid #222; border-radius:4px; padding:6px 10px;">
-<div>USUARIO: <span id="lbl_sniff" style="color:#1db954; font-weight:bold;">Buscando...</span></div>
-<div id="lbl_spot_status" style="font-size:10px; font-weight:bold; color:#ffaa00;">Comprobando...</div>
+<div>USER: <span id="lbl_sniff" style="color:#1db954; font-weight:bold;">Searching...</span></div>
+<div id="lbl_spot_status" style="font-size:10px; font-weight:bold; color:#ffaa00;">Checking...</div>
 </div>
 <button id="btnSpotUnlink" type="button" onclick="unlinkSpotifyAccount()" style="display:none; width:100%; margin-bottom:12px; background:#200505; color:#ff4444; border:1px solid #ff4444; border-radius:4px; font-weight:bold; font-size:11px; padding:9px 0; cursor:pointer; letter-spacing:1px; text-transform:uppercase; box-shadow:0 0 10px rgba(255,68,68,0.25);">
 <span id="lbl_btn_unlink">🔴 UNLINK SPOTIFY ACCOUNT</span>
@@ -214,7 +214,7 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
   <span id="lbl_1click_title" style="font-size:11px; color:#fff; font-weight:bold; letter-spacing:0.8px;">OPTION A: 1-CLICK</span>
   <span id="lbl_1click_badge" style="font-size:8.5px; background:#182810; color:#00ff66; border:1px solid #00aa44; padding:1px 6px; border-radius:3px; font-weight:bold; letter-spacing:0.5px;">INVITED USERS</span>
 </div>
-<div id="lbl_1click_desc" style="font-size:9px; color:#88c999; margin-bottom:10px; line-height:1.35; text-align:left;">Uses the Spotify app built into this firmware. Spotify only lets the app owner invite up to 5 users; if yours is not on the list, use option B.</div>
+<div id="lbl_1click_desc" style="font-size:9px; color:#88c999; margin-bottom:10px; line-height:1.35; text-align:left;">Uses the Spotify app built into this firmware. Spotify only lets the app owner invite up to 5 users; if yours is not on the list, use your own Spotify app below.</div>
 <button id="btnSpotOneClick" type="button" onclick="startSpotify1ClickLogin()" style="width:100%; background:#1db954; color:#000; border:none; border-radius:4px; font-weight:bold; font-size:12px; padding:11px 0; cursor:pointer; letter-spacing:1px; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 0 12px rgba(29,185,84,0.4); text-transform:uppercase;">
 <span style="font-size:15px;">🟢</span> <span id="lbl_btn_1click">CONNECT WITH SPOTIFY</span>
 </button>
@@ -223,10 +223,10 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 
 <div id="box_mode_dev" style="background:#080808; border:1px solid #333; border-radius:6px; padding:12px 10px; margin-bottom:4px; transition:opacity 0.25s;">
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-  <span id="lbl_adv_spot_hdr" style="font-size:11px; color:#ffaa00; font-weight:bold; letter-spacing:0.8px;">OPTION B: YOUR OWN SPOTIFY APP</span>
+  <span id="lbl_adv_spot_hdr" style="font-size:11px; color:#ffaa00; font-weight:bold; letter-spacing:0.8px;">LINK SPOTIFY (YOUR OWN FREE SPOTIFY APP)</span>
   <span id="lbl_dev_badge" style="font-size:8.5px; background:#201800; color:#ffaa00; border:1px solid #885500; padding:1px 6px; border-radius:3px; font-weight:bold; letter-spacing:0.5px;">FREE</span>
 </div>
-<div id="lbl_dev_mode_desc" style="font-size:9px; color:#888; margin-bottom:10px; line-height:1.35; text-align:left;">Create a free app at developer.spotify.com, add the Redirect URI below and paste its Client ID here. The Client Secret is optional: without it the secure PKCE sign-in is used.</div>
+<div id="lbl_dev_mode_desc" style="font-size:10px; color:#bbb; margin-bottom:10px; line-height:1.5; text-align:left;">First create your app at developer.spotify.com (see the steps in the manual).</div>
 <div style="font-size:10px; color:#00ffcc; margin-bottom:3px; font-weight:bold;">REDIRECT URI (copy it into your Spotify app):</div>
 <div style="display:flex; gap:6px; margin-bottom:10px;">
 <input type="text" id="cfg_redirect_uri" readonly value="" style="flex:1; background:#000; border:1px solid #224; color:#00ffcc; padding:6px; font-family:monospace; font-size:10px; box-sizing:border-box; border-radius:3px;">
@@ -234,7 +234,7 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 </div>
 <div id="spotStep1" style="font-size:10px; color:#ffaa00; margin-bottom:3px; font-weight:bold;">STEP 1: SPOTIFY CLIENT ID</div>
 <input type="text" id="cfg_client" oninput="handleDevInputChanged()" placeholder="Spotify Client ID" style="width:100%; margin-bottom:6px; background:#000; border:1px solid #333; color:#0f0; padding:8px; font-family:monospace; font-size:11px; box-sizing:border-box; border-radius:3px;">
-<div id="spotStep2" style="font-size:10px; color:#ffaa00; margin-bottom:3px; font-weight:bold;">STEP 2: CLIENT SECRET (OPTIONAL)</div>
+<div id="spotStep2" style="font-size:10px; color:#ffaa00; margin-bottom:3px; font-weight:bold;">STEP 2: CLIENT SECRET (NOT NEEDED, LEAVE EMPTY)</div>
 <input type="text" id="cfg_secret" oninput="handleDevInputChanged()" placeholder="Leave empty to use PKCE (no secret)" style="width:100%; margin-bottom:8px; background:#000; border:1px solid #333; color:#0f0; padding:8px; font-family:monospace; font-size:11px; box-sizing:border-box; border-radius:3px;">
 <div id="spotStep3" style="font-size:10px; color:#00ffcc; margin-bottom:3px; font-weight:bold;">STEP 3: SAVE IN THE ESP32</div>
 <div id="lbl_gateway_status" style="font-size:10px; color:#888; margin-bottom:6px;">⚪ Pending: save in the ESP32</div>
@@ -847,16 +847,18 @@ Linking your account lets the physical buttons 1 to 6 of your speakers play your
 <b>🛡️ NO SPEAKER FIRMWARE CHANGES:</b> the speakers keep their factory firmware. The STPro only uses the speakers' own local interfaces.
 </div>
 <div style="margin-top:8px; font-size:10.5px; color:#ffaa00; font-weight:bold;">⚙️ YOUR OWN SPOTIFY APP (recommended):</div>
-• Go to <b style="color:#fff;">developer.spotify.com/dashboard</b> and sign in with your Spotify account.<br>
+• Go to <b style="color:#fff;">developer.spotify.com/dashboard</b> and sign in with your Spotify account (it must be <b>Premium</b>).<br>
 • Click <b>Create app</b> and fill in:<br>
 &nbsp;&nbsp;1. <b>App name:</b> any name, for example <code>S_TOUCH_PRO</code><br>
-&nbsp;&nbsp;2. <b>Redirect URI:</b> <code style="color:#00ffcc;">https://morris-v.github.io/S_TOUCH_PRO/callback.html</code> (also shown, with a copy button, in ⚙ ➔ <b>SPOTIFY OPTIONS</b>)<br>
+&nbsp;&nbsp;2. <b>Redirect URI:</b> <code style="color:#00ffcc;">https://morris-v.github.io/S_TOUCH_PRO/callback.html</code> exactly (also shown, with a copy button, in ⚙ ➔ <b>SPOTIFY OPTIONS</b>)<br>
 &nbsp;&nbsp;3. <b>APIs used:</b> tick <b>Web API</b>.<br>
-• Accept the terms and click <b>Save</b>. Open <b>Settings</b> and copy the <b>Client ID</b>.<br>
-• In ⚙ ➔ <b>SPOTIFY OPTIONS</b>: paste the <b>Client ID</b>. The <b>Client Secret</b> is optional: leave it empty to use PKCE (no secret stored anywhere), or paste it if you prefer the classic flow. Click <b>SAVE</b>, then <b>LINK</b>, and accept in the Spotify page.<br>
+• Accept the terms and click <b>Save</b>.<br>
+• <b style="color:#ff6666;">Required:</b> open the <b>User Management</b> tab of your app and add <b>your own name and the email of your Spotify account</b> (and of anyone else who will link, up to 5). Without this Spotify answers <b>403</b> and nothing plays.<br>
+• In <b>Basic Information</b> copy the <b>Client ID</b>.<br>
+• In ⚙ ➔ <b>SPOTIFY OPTIONS</b>: paste the <b>Client ID</b>. The <b>Client Secret</b> is not needed (leave it empty). Click <b>SAVE</b>, then <b>LINK</b>, and accept every permission on the Spotify page.<br>
 • The sign-in page only forwards the one-time code back to your STPro on your home network. Tokens are stored only in your ESP32.<br>
 <div style="margin-top:8px; font-size:10.5px; color:#fff; font-weight:bold;">🟢 1-CLICK (only if this build has a public Client ID):</div>
-• If the green <b>[ 🟢 CONNECT WITH SPOTIFY ]</b> button is shown, it uses a shared app. Spotify limits apps in development mode to 25 listed users, so your own app is the reliable option.
+• If the green <b>[ 🟢 CONNECT WITH SPOTIFY ]</b> button is shown, it uses a shared app. Spotify limits apps in development mode to 5 listed users, so your own app is the reliable option.
 </div>
 <div style="background:#181000; border:1px solid #ffaa00; padding:8px 10px; margin-bottom:8px; border-radius:5px; box-shadow:0 0 8px rgba(255,170,0,0.2);">
 <b style="color:#ffaa00; font-size:11px;">2. PAIR NEW OR RESET SPEAKERS</b><br>
@@ -1096,25 +1098,32 @@ const I18N = {
     CHANGE: "✏️ EDIT",
     MANUAL_BTN: "📖 USER MANUAL & GUIDE",
     SPOT_BANNER_TITLE: "⚠️ SETUP PENDING",
-    SPOT_BANNER_DESC: "To wake speakers with Spotify, complete Steps 1, 2, and 3 in <b>SPOTIFY OPTIONS</b>.",
+    SPOT_BANNER_DESC: "To wake speakers with Spotify, follow the steps in <b>SPOTIFY OPTIONS</b>.",
     ADD_SPEAKER_BTN: "➕ WIZARD: ADD NEW SPEAKER",
     SEC_SPOTIFY_HDR: "🎵 SPOTIFY OPTIONS",
     LBL_GUIDE_PULSE_TXT: "📖 QUESTIONS? CHECK THE MANUAL & SPOTIFY GUIDE",
     LBL_1CLICK_TITLE: "OPTION A: 1-CLICK",
     LBL_1CLICK_BADGE: "INVITED USERS",
-    LBL_1CLICK_DESC: "Uses the Spotify app built into this firmware. Spotify only lets the app owner invite up to 5 users; if yours is not on the list, use option B.",
+    LBL_1CLICK_DESC: "Uses the Spotify app built into this firmware. Spotify only lets the app owner invite up to 5 users; if yours is not on the list, use your own Spotify app below.",
     LBL_BTN_1CLICK: "CONNECT WITH SPOTIFY",
     LBL_BTN_UNLINK: "🔴 UNLINK SPOTIFY ACCOUNT",
-    LBL_ADV_SPOT_HDR: "OPTION B: YOUR OWN SPOTIFY APP",
+    LBL_ADV_SPOT_HDR: "LINK SPOTIFY (YOUR OWN FREE SPOTIFY APP)",
     LBL_DEV_BADGE: "FREE",
-    LBL_DEV_MODE_DESC: "Create a free app at developer.spotify.com, add the Redirect URI below and paste its Client ID here. The Client Secret is optional: without it the secure PKCE sign-in is used.",
+    LBL_DEV_MODE_DESC: "<b style='color:#ffaa00;'>First create your app at developer.spotify.com (do every step or Spotify will refuse it):</b><br>" +
+      "1. Open <b>developer.spotify.com/dashboard</b> and sign in with your Spotify account (it must be <b>Premium</b>). Tap <b>Create app</b>.<br>" +
+      "2. Name and description: anything (e.g. S_TOUCH_PRO).<br>" +
+      "3. <b>Redirect URI</b>: paste the one below <b>exactly</b> (COPY button) and tap Add.<br>" +
+      "4. Under \"Which API/SDKs are you planning to use?\" check <b>Web API</b>. Accept the terms and Save.<br>" +
+      "5. In your app open <b>User Management</b> and add <b>your own name and the email of your Spotify account</b> (and of anyone else who will link, up to 5). <b style='color:#ff6666;'>If you skip this, Spotify answers 403 and nothing plays.</b><br>" +
+      "6. In <b>Basic Information</b> copy the <b>Client ID</b> and paste it in Step 1 here. The Client Secret is <b>not needed</b>.<br>" +
+      "7. Save (Step 3) and Link (Step 4). On the Spotify page accept all the permissions.",
     LOCK_1CLICK_MSG: "🔒 LOCKED: your own app is in use. Unlink or clear the fields to use 1-Click.",
     LOCK_DEV_MSG: "🔒 LOCKED: 1-Click is active. Unlink to use your own app.",
     USER_LABEL: "USER:",
     SEARCHING: "Searching...",
     SPOT_CHECKING: "Checking...",
     SPOT_STEP1: "STEP 1: SPOTIFY CLIENT ID",
-    SPOT_STEP2: "STEP 2: CLIENT SECRET (OPTIONAL)",
+    SPOT_STEP2: "STEP 2: CLIENT SECRET (NOT NEEDED, LEAVE EMPTY)",
     BTN_SAVE_ESP: "💾 SAVE TO ESP32 MEMORY",
     SPOT_STEP3: "STEP 3: SAVE IN THE ESP32",
     VAULT_PENDING: "⚪ Pending: save in the ESP32",
@@ -1350,7 +1359,7 @@ function applyLanguage(lang) {
   setTxt('lbl_btn_1click', t('LBL_BTN_1CLICK'));
   setTxt('lbl_adv_spot_hdr', t('LBL_ADV_SPOT_HDR'));
   setTxt('lbl_dev_badge', t('LBL_DEV_BADGE'));
-  setTxt('lbl_dev_mode_desc', t('LBL_DEV_MODE_DESC'));
+  setHtml('lbl_dev_mode_desc', t('LBL_DEV_MODE_DESC'));
   setTxt('lock_1click_msg', t('LOCK_1CLICK_MSG'));
   setTxt('lock_dev_msg', t('LOCK_DEV_MSG'));
   setTxt('spotStep1', t('SPOT_STEP1'));

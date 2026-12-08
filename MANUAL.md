@@ -78,18 +78,26 @@ Spotify is optional. Radio, presets of other types, alarms and the rest work wit
 
 ### 5.1 Your own Spotify app (recommended)
 
-1. Go to **developer.spotify.com/dashboard** and sign in with your Spotify account.
+Do every step. If one is missing, Spotify refuses the link or answers 403 and nothing plays.
+
+1. Go to **developer.spotify.com/dashboard** and sign in with your Spotify account. It must be **Premium**.
 2. Click **Create app** and fill in:
-   - **App name**: anything, for example `S_TOUCH_PRO`.
-   - **Redirect URI**: `https://morris-v.github.io/S_TOUCH_PRO/callback.html`
+   - **App name** and **description**: anything, for example `S_TOUCH_PRO`.
+   - **Redirect URI**: `https://morris-v.github.io/S_TOUCH_PRO/callback.html`, exactly, then click **Add**
      (the WebApp shows the same address with a copy button in **Settings > Spotify options**).
-   - **APIs used**: tick **Web API**.
-3. Accept the terms and **Save**. Open the app **Settings** and copy the **Client ID**.
-4. In the WebApp open **Settings > Spotify options > Option B: your own Spotify app**:
-   - paste the **Client ID**;
-   - the **Client Secret** is optional. Leave it empty to use the PKCE sign-in (no secret stored anywhere). Paste it only if you prefer the classic flow;
-   - click **Save**, then **Link Spotify account**.
-5. Spotify asks you to accept. You come back to the STPro and see a confirmation.
+   - **Which API/SDKs are you planning to use?**: tick **Web API**.
+3. Accept the terms and **Save**.
+4. **Required:** open the **User Management** tab of your app and add **your own name and the email of your
+   Spotify account**. Add anyone else who will link the same app too (Spotify allows up to 5 users per app in
+   development mode). Creating the app does **not** add you automatically: without this step Spotify answers
+   **403** when the STPro tries to play.
+5. In **Basic Information** copy the **Client ID**.
+6. In the WebApp open **Settings > Spotify options > Link Spotify**:
+   - paste the **Client ID** (Step 1);
+   - leave the **Client Secret** empty: it is not needed (the secure PKCE sign-in is used);
+   - click **Save credentials in the ESP32** (Step 3), then **Link Spotify account** (Step 4).
+7. Spotify asks you to accept: accept **every** permission (one of them lets the STPro hand your Spotify session
+   to the speakers). You come back to the STPro and see a confirmation.
 
 How the sign-in works: Spotify sends a one-time code to the bridge page on GitHub Pages. That page only forwards the code to your STPro on your home network (its address travels inside the sign-in request). Your STPro exchanges the code with Spotify directly and keeps the tokens in its own memory. Nothing is stored on GitHub.
 
@@ -310,6 +318,8 @@ Tap the bar to open the log page (`/logs`): system log, activity log (who presse
 | I cannot find the board's IP / I need to see what it is doing | Connect the board to a computer with a USB data cable and open a serial monitor at **115200** baud (Arduino IDE *Serial Monitor*, PuTTY...). The board logs everything from boot, including `Local IP` and the Wi-Fi it joined. |
 | The board never shows S_TOUCH_PRO_Setup | Reflash with *erase*. Check the USB power supply. |
 | A Spotify preset stays silent | Turn on *Revive silent preset*. If it persists, unplug the speaker for 15 s, plug it in and play anything from the Spotify app for 2 s. |
+| The log shows `HTTP 403` when playing Spotify | Your Spotify account is not in the **User Management** tab of your app at developer.spotify.com, or the account is not Premium. Add your name and Spotify email there and link again. |
+| A Spotify preset stays in buffering and the speaker never appears in Spotify | The Spotify link is missing the session-handover permission (for example, an old link). **Unlink and link Spotify again**, accepting every permission on the Spotify page. |
 | Spotify sign-in says the session expired | Start the sign-in again from the WebApp; each sign-in can be used only once. |
 | Spotify sign-in page cannot reach the STPro | The phone must be on the same Wi-Fi as the STPro (not on mobile data). |
 | A speaker shows 🟠 | The STPro IP changed. Use **Re-point**, or turn on *Reconnect speakers if the IP changes*. Reserving a fixed IP for the STPro in your router avoids it. |

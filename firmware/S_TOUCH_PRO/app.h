@@ -46,7 +46,7 @@ inline bool isAlarmFiringOrRamping(const String& ip) {
 WebServer serverApp(80);
 
 const char html_logs_viewer[] PROGMEM = R"stlogs(<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>S_TOUCH_PRO Log</title>
 <style>
@@ -633,7 +633,9 @@ void iniciarApp() {
 
     String url = "https://accounts.spotify.com/authorize?client_id=" + urlEncode(clientId) +
                  "&response_type=code&redirect_uri=" + urlEncode(STPRO_OAUTH_REDIRECT) +
-                 "&scope=user-read-playback-state%20user-modify-playback-state%20playlist-read-private" +
+                 // "streaming" is required: without it the ZeroConf addUser (accesstoken) does not hand the
+                 // session to the speaker (eSDK stays empty and presets hang in BUFFERING).
+                 "&scope=user-read-playback-state%20user-modify-playback-state%20streaming%20playlist-read-private" +
                  "&show_dialog=true&state=" + state;
     if (usePkce) {
       String verifier = spotifyPkceNewVerifier();

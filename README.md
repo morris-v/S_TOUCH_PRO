@@ -39,6 +39,23 @@ No need to take out your phone, turn on your computer or open Spotify. **Just pr
 
 Your six preset buttons come back to life, just as they used to work: press one and the speaker plays it by itself, at once. And the classic **3 SECONDS TO BEEP & STORE** is back too: hold a preset for 3 seconds while something plays, hear the beep, and it is saved on that button and shared with every speaker in the house.
 
+## See it in action
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/preset-button.gif" alt="Pressing a preset button on a SoundTouch speaker; the WebApp follows"><br><b>Press & play.</b> A preset button on the speaker plays at once, and the WebApp follows.</td>
+<td width="50%"><img src="docs/media/phone-preset-radio.gif" alt="Choosing a radio preset from the WebApp on a phone"><br><b>From your phone.</b> Choose a preset in the WebApp and the speaker switches to that radio station.</td>
+</tr>
+<tr>
+<td><img src="docs/media/multiroom.gif" alt="Adding a second speaker to a multiroom zone"><br><b>Multiroom.</b> Add a speaker to the zone and both play the same song.</td>
+<td><img src="docs/media/spotify-and-stpro.gif" alt="Spotify and the original SoundTouch app next to STPro"><br><b>Side by side.</b> Spotify and the original SoundTouch app keep working next to STPro.</td>
+</tr>
+<tr>
+<td><img src="docs/media/webapp-spotify-radio.gif" alt="Switching from Spotify to a radio preset from the WebApp on a computer"><br><b>From your computer.</b> Switch from Spotify to a radio preset in the WebApp.</td>
+<td><i>Recorded with an earlier version, whose WebApp labels were in Spanish. The current WebApp is in English.</i></td>
+</tr>
+</table>
+
 ## How it works: the speaker does its own work again
 
 There are two ways to keep these speakers useful once their cloud is gone:
@@ -159,6 +176,7 @@ docs/                     GitHub Pages site
   callback.html           Spotify sign-in bridge
   flash/                  Web installer (ESP Web Tools) and manifests
   firmware/               Ready-to-flash merged binaries (C3 SuperMini, S3)
+  media/                  Demo GIFs used in this README
 MANUAL.md                 User manual
 EULA.md                   End-user license agreement (Bose Web API minimum terms)
 ```

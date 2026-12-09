@@ -45,7 +45,10 @@ ul{margin-left:20px}
 .btns a:hover{background:var(--green);color:#000}
 .btns a.alt:hover{background:var(--cyan)}
 .legal{font-size:12px;color:var(--dim);text-align:center;line-height:1.6}
-.legal a{color:var(--muted)}
+a{color:var(--red)}
+.legal a{color:var(--red)}
+.btns a.red{border-color:var(--red);color:var(--red)}
+.btns a.red:hover{background:var(--red);color:#000}
 b{color:#fff}
 </style>
 </head>
@@ -118,10 +121,18 @@ b{color:#fff}
 
   <div class="card">
     <h2>Spotify sign-in</h2>
-    <p>The Spotify sign-in uses this site only as a bridge: <a href="callback.html" style="color:var(--cyan)">callback.html</a> receives the one-time code from Spotify and passes it straight to your S_TOUCH_PRO on your home network.
+    <p>The Spotify sign-in uses this site only as a bridge: <a href="callback.html">callback.html</a> receives the one-time code from Spotify and passes it straight to your S_TOUCH_PRO on your home network.
     Nothing is stored or logged here. The code is exchanged for tokens by your ESP32 itself, and tokens never leave your home.</p>
   </div>
 
+  <div class="card" style="border-color:rgba(255,59,78,.45)">
+    <h2 style="color:var(--red)">Grow your SoundTouch ecosystem with STLink</h2>
+    <p style="font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:2px;color:var(--cyan);margin-bottom:10px">A SEPARATE PROJECT · 100% S_TOUCH_PRO COMPATIBLE</p>
+    <p style="font-family:var(--mono);font-weight:800;letter-spacing:1px;color:var(--green)">ALL THE POWER OF S_TOUCH_PRO, ON EVERY SPEAKER WITH AN AUX INPUT</p>
+    <p>That bookshelf speaker, the old stereo in the living room, the amplifier in the garage: with <span style="font-family:var(--mono);color:var(--red);text-shadow:0 0 10px rgba(255,59,78,.45);letter-spacing:1px">STLink</span> they become SoundTouch speakers. <b>Press a preset and they play.</b> Group them with your SoundTouch 10, 20 and 30, and the whole house plays the same song, in sync.</p>
+    <p><span style="font-family:var(--mono);color:var(--red);text-shadow:0 0 10px rgba(255,59,78,.45);letter-spacing:1px">STLink</span> is a DIY SoundTouch Wireless Link built from two small boards: an <b>ESP32-S3 N16R8</b> (it must be the N16R8: 16 MB flash and 8 MB PSRAM are required for audio) and a PCM5102A DAC, for a fraction of the original's price, with physical buttons the original never had: presets 1-6, POWER, VOL+, VOL- and AUX. And even without S_TOUCH_PRO, it is a <b>Spotify Connect speaker</b>.</p>
+    <div style="display:flex;justify-content:center;margin-top:26px"><div class="btns" style="width:100%;max-width:340px;display:block"><a class="red" href="https://github.com/morris-v/STLink">GO TO THE STLink PROJECT →</a></div></div>
+  </div>
   <p class="legal">
     S_TOUCH_PRO is an independent, non-commercial project developed by <a href="https://github.com/morris-v">morris-v</a>.<br>
     Bose does not in any way endorse, approve of, or sponsor it. See the <a href="https://github.com/morris-v/S_TOUCH_PRO/blob/main/EULA.md">EULA</a>.<br>

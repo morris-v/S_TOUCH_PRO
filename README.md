@@ -205,6 +205,18 @@ The MIT license covers this project's code only. It grants no rights to the Bose
 - [ESP Web Tools](https://esphome.github.io/esp-web-tools/), used by the web installer.
 - With respect to the engineers who designed the SoundTouch speakers: this project exists to keep them playing.
 
+## Grow your SoundTouch ecosystem with STLink
+
+*A separate project · 100% S_TOUCH_PRO compatible*
+
+**All the power of S_TOUCH_PRO, on every speaker with an AUX input.**
+
+That bookshelf speaker, the old stereo in the living room, the amplifier in the garage: with STLink they become SoundTouch speakers. Press a preset and they play. Group them with your SoundTouch 10, 20 and 30, and the whole house plays the same song, in sync.
+
+[STLink](https://github.com/morris-v/STLink) is a DIY SoundTouch Wireless Link built from two small boards: an **ESP32-S3 N16R8** (it must be the N16R8: 16 MB flash and 8 MB PSRAM are required for audio) and a PCM5102A DAC, for a fraction of the original's price. It adds physical buttons the original never had: presets 1-6, POWER, VOL+, VOL- and AUX. And even without S_TOUCH_PRO, it is a Spotify Connect speaker.
+
+<p align="center"><b><a href="https://github.com/morris-v/STLink">Go to the STLink project →</a></b></p>
+
 ---
 
 *S_TOUCH_PRO is provided as is, without any warranty. You use it at your own risk. It is not affiliated with Bose Corporation or Spotify AB.*

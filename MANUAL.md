@@ -36,7 +36,7 @@ You need:
 
 | Item | Notes |
 |---|---|
-| ESP32 board | **ESP32-C3 SuperMini** (4 MB flash) or **ESP32-S3** (4 MB flash or more). |
+| ESP32 board | **ESP32-C3 SuperMini** or **ESP32-S3 SuperMini** (4 MB flash). These are the tested boards; see the photos in the [README](README.md#tested-boards). Other boards, such as Seeed Studio XIAO, have not been tested. |
 | USB cable | It must carry data, not only power. |
 | USB power | Any phone charger. The board stays plugged in all the time. |
 | Computer | Chrome or Edge, only for the first install. |

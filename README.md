@@ -16,7 +16,7 @@
 
 ## What it does
 
-S_TOUCH_PRO is firmware for an ESP32-C3 SuperMini or ESP32-S3 board. Once installed and on your Wi-Fi, it gives your speakers back what they used to get from the internet:
+S_TOUCH_PRO is firmware for an ESP32-C3 SuperMini or ESP32-S3 SuperMini board. Once installed and on your Wi-Fi, it gives your speakers back what they used to get from the internet:
 
 - the six **preset buttons**, stored natively in each speaker and shared by the whole house;
 - **Spotify** on the speakers' own Spotify module, without a phone;
@@ -94,7 +94,19 @@ S_TOUCH_PRO is one of those independent tools. It controls the speakers through 
 
 ## What you need
 
-- An **ESP32-C3 SuperMini** (4 MB) or an **ESP32-S3** (4 MB flash or more) board, a USB data cable and a USB charger.
+- An **ESP32-C3 SuperMini** or an **ESP32-S3 SuperMini** board (4 MB flash), a USB data cable and a USB charger.
+
+### Tested boards
+
+These are the two boards S_TOUCH_PRO has been tested on. Other boards, such as Seeed Studio XIAO, have not been tested.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/c3-board.jpg" alt="ESP32-C3 SuperMini board"><br><b>ESP32-C3 SuperMini</b> (4 MB flash). The cheapest option.</td>
+<td width="50%"><img src="docs/media/s3-supermini.jpg" alt="ESP32-S3 SuperMini board"><br><b>ESP32-S3 SuperMini</b> (4 MB flash, 2 MB PSRAM).</td>
+</tr>
+</table>
+
 - A computer with **Chrome or Edge** for the first install.
 - A **2.4 GHz** Wi-Fi network shared with the speakers.
 - For Spotify: **Spotify Premium** and a free Spotify developer app (the manual walks you through it).

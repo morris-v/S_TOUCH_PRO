@@ -3,6 +3,8 @@
 Version V15.0. This manual covers every screen and option of the S_TOUCH_PRO WebApp.
 In the WebApp and in this manual, **STPro** is short for S_TOUCH_PRO.
 
+**No technical experience needed.** You do not need to know anything about boards or programming: follow the steps in order and everything is explained. If you can set up a new phone, you can do this.
+
 > S_TOUCH_PRO is an independent, non-commercial project. Bose does not in any way endorse, approve of, or sponsor it. Use is subject to the [EULA](EULA.md).
 > Bose and SoundTouch are trademarks of Bose Corporation and are named here only to describe compatibility.
 
@@ -40,6 +42,8 @@ You need:
 | Computer | Chrome or Edge, only for the first install. |
 | Wi-Fi | 2.4 GHz. The board and the speakers must be on the same network. |
 | Spotify (optional) | Spotify Premium, plus a free app at developer.spotify.com (see section 5). |
+
+No soldering, no wires and no other parts: flash the board once from the web installer, plug it into a USB charger and that is all. See the photos in the [README](README.md#no-soldering-no-wires).
 
 Supported speakers are the SoundTouch family on Wi-Fi (for example SoundTouch 10, 20, 30, Portable, Wave, the SoundTouch Wireless Link adapter and the SoundTouch-based home theatre models). The OLED clock only exists on models with a display.
 
@@ -106,11 +110,7 @@ Notes:
 - The phone or computer you use for the sign-in must be on the same Wi-Fi as the STPro.
 - A Spotify app in development mode accepts up to **5 users** (Spotify's limit since March 2026) that you add in its **User management** page. Your own account always works.
 
-### 5.2 One-click (only in builds with a public app)
-
-If the build includes a public Client ID, a green **CONNECT WITH SPOTIFY** button appears (Option A). It uses a shared Spotify app. Because of the 25-user limit, it only works for users invited by the owner of that app. The official build does not include one, so the button is hidden.
-
-### 5.3 Unlink
+### 5.2 Unlink
 
 **Settings > Spotify options > Unlink Spotify account** removes the tokens from the STPro.
 
@@ -130,17 +130,21 @@ The **Mode & speakers** section of the settings shows one line per speaker, with
 Actions per speaker:
 
 - **Re-point**: points the speaker to this STPro. Its account is not changed. The speaker restarts once (~90 s).
-- **Prepare selected speaker**: pairs the speaker with the house account and points it to the STPro. If any speaker still has its original account, the STPro adopts that account and gives it to the others; otherwise it uses its own. The speaker restarts (~1 min) and has its own Spotify about two minutes later. A confirmation warns you when a speaker's original account would be replaced.
+- **Prepare**: pairs the speaker with the house account and points it to the STPro. If any speaker still has its original account, the STPro adopts that account and gives it to the others; otherwise it uses its own. The speaker restarts (~1 min) and has its own Spotify about two minutes later. A confirmation warns you when a speaker's original account would be replaced.
 - **Factory**: points the speaker back to the factory cloud address. Without the STPro its Spotify/radio presets and alarm will not play.
 
 Options in this section:
 
-- **Speakers use the STPro as their server**: when on, the STPro points each speaker to itself, one at a time and only while it is in standby. When off, it returns all speakers to the factory address.
-- **Reconnect speakers if the IP changes**: if the router gives the STPro a new IP, connected speakers are re-pointed automatically (in standby, one at a time).
+- **Speakers use the STPro as their server**: when on, the STPro points each speaker to itself, one at a time and only while it is in standby. If the router gives the STPro a new IP, it re-points the speakers automatically too. When off, it returns all speakers to the factory address.
 - **Network police**: after a modem restart or Wi-Fi drop, the STPro waits for a stable network (~2.5 min) before acting.
-- **Advanced > How speakers point to the STPro**: *Local (s.t@IP)* is 100% inside your home and recommended. *sslip.io* and *nip.io* are name-based fallbacks that need the internet only to resolve the name. *IP only* is the simplest form.
+
+What changes in the speaker: only the address of its server. It goes from the Bose cloud to the STPro on your home network (`s.t@<STPro IP>`), 100% local. There is nothing else to choose or configure.
 
 ### New or factory-reset speakers
+
+**A speaker that is already on your home Wi-Fi needs nothing**: the STPro finds it and sets it up automatically.
+
+A new or factory-reset speaker must first join your Wi-Fi. You can do it with the original **Bose SoundTouch app**, as always, or from the STPro:
 
 **Mode & speakers > New or reset speaker > Scan for speakers in setup mode**:
 
@@ -161,14 +165,12 @@ From top to bottom:
 - **Playback**: previous, play/pause, next, shuffle and repeat (Spotify), and a time bar you can hide.
 - **Volume**: − / + steps.
 - **Sources**: Spotify, Radio, Bluetooth and AUX. The active source is lit.
-- **Physical presets (1–6)** and, if enabled, **Extra presets (11–66)**.
+- **Physical presets (1–6)** and, if enabled, **Extra presets (11–66)**. The extra presets exist only in the WebApp, not on the speaker buttons.
 - **SET** button: save mode for presets (see section 8).
 - **Spotify search** and **My playlists**.
 - **Link Node** panel: multiroom zones (hidden automatically with only one speaker).
 - **🎛️ Options & comfort**: sleep timer, room handoff, alarm, clock, safe volume, bass and Bluetooth.
 - **⚙ Settings**.
-
-When Spotify is already playing on another speaker of the same account, the WebApp asks whether to **transfer** it to this room. If the other room uses a different Spotify account, both can play at once.
 
 ## 8. Presets
 
@@ -181,19 +183,14 @@ The six presets are **one set for the whole house**, exactly as in the original 
 ### Saving a preset
 
 - **From the speaker**: while something plays (Spotify or radio), hold a preset button for **3 s** until the beep. It is saved there and copied to the other speakers of the same account. A speaker that was off gets it when it comes back.
-- **Save with a long press** (Mode & speakers): with Spotify playing, hold any preset 3 s (the speaker may say "Action not available"); within the next 10 s, tap the preset to save into. What was playing is saved there and keeps playing.
 - **From the WebApp**: hold **SET** for 1 s until it turns red, then tap the preset to save into. The speaker beeps to confirm.
 - **From search, playlists or radio**: use the save buttons in those lists (section 9 and 10).
+
+Spotify presets always belong to the Spotify account linked to the STPro. If someone plays music on a speaker from a **different** Spotify account (with Spotify Connect) and you save it **from the WebApp**, the playlist is saved under the STPro account. A long press on the speaker only saves Spotify music from the linked account.
 
 ### Extra presets 11–66
 
 Six more presets that live only in the WebApp (the speaker buttons only have 1–6). Turn them on in **Settings > Extra presets**. They can be enabled for all speakers or per speaker (*Same as general / On / Off*).
-
-### Sync and recovery
-
-- **Sync 6 presets to speaker** (Tools & recovery) writes the stored presets to the selected speaker again.
-- **Auto-push on startup** does the same on every STPro restart (optional).
-- **Fast preset response**: physical presets answer at once instead of the speaker's built-in silence.
 
 ## 9. Spotify search and playlists
 
@@ -273,8 +270,8 @@ When a speaker goes to standby, the STPro sets its volume to a safe level (20 % 
 | **Spotify options** | Section 5. Shows the Redirect URI to copy into your Spotify app. |
 | **Extra presets (11–66)** | Section 8. |
 | **Multiroom & Link Node** | Section 11. |
-| **Mode & speakers** | Section 6, plus: *Save with a long press*, *Fast preset response*, *Retry Spotify if it does not start (7.5 s)* and *Clear the yellow alert automatically after 6 h*. |
-| **Tools & recovery** | Selected speaker, **Rename speaker**, **Sync 6 presets**, auto-push, **Reboot speaker**, speaker power options and the recovery aids below. |
+| **Mode & speakers** | Section 6. |
+| **Tools & recovery** | Selected speaker, **Rename speaker**, *Clear the yellow alert automatically after 6 h*, the recovery aid below, speaker power options and **Reboot speaker**. |
 | **Network speakers data** | Live list of the speakers found on the network (name, IP, MAC, model) and **Rescan network (SSDP)**. |
 | **Live ESP32 telemetry** | Free RAM, minimum RAM, Wi-Fi signal, chip temperature, CPU use, flash, uptime and network. **View logs**. |
 | **OTA firmware updater** | Section 15. |
@@ -287,10 +284,9 @@ When a speaker goes to standby, the STPro sets its volume to a safe level (20 % 
 - **STPro auto-off**: turns a speaker off when it stays on without playing for the chosen time.
 - **Speaker power saving**: the speaker's own power-saving setting, as in the original app.
 
-### Recovery aids (Tools & recovery)
+### Recovery aid (Tools & recovery)
 
 - **Revive silent preset (zombie)**: if a Spotify preset is still silent after ~14 s (typical after a power cut or router restart), the STPro hands the Spotify session to the speaker again and plays it.
-- **Resume where it was**: after a power cut, the STPro can resume what each speaker was playing.
 
 ## 14. Status light, logs and alerts
 
@@ -322,7 +318,7 @@ Tap the bar to open the log page (`/logs`): system log, activity log (who presse
 | A Spotify preset stays in buffering and the speaker never appears in Spotify | The Spotify link is missing the session-handover permission (for example, an old link). **Unlink and link Spotify again**, accepting every permission on the Spotify page. |
 | Spotify sign-in says the session expired | Start the sign-in again from the WebApp; each sign-in can be used only once. |
 | Spotify sign-in page cannot reach the STPro | The phone must be on the same Wi-Fi as the STPro (not on mobile data). |
-| A speaker shows 🟠 | The STPro IP changed. Use **Re-point**, or turn on *Reconnect speakers if the IP changes*. Reserving a fixed IP for the STPro in your router avoids it. |
+| A speaker shows 🟠 | The STPro IP changed. Use **Re-point**, or keep *Speakers use the STPro as their server* on so it is done automatically. Reserving a fixed IP for the STPro in your router avoids it. |
 | Wrong alarm time | Set your **time zone** in Options & comfort > Standby OLED clock. |
 | Radio does not play | Try an `http://` stream; older speakers may fail with `https://`. |
 

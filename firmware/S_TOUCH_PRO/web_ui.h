@@ -126,21 +126,6 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 <button class="pb-btn" id="btnPower" style="font-size:18px; transition: color 0.3s, text-shadow 0.3s; color:#555;" onclick="closeSptMenu(); togglePowerUI()" title="Power on / off">⏻</button>
 </div>
 
-<div id="sptConfirmModal" class="settings-modal" style="display:none; z-index:99999;">
-<div class="radio-container" style="max-width:360px; text-align:center; padding:18px; border:1px solid #1db954; box-shadow:0 0 15px rgba(29,185,84,0.3);">
-<div style="font-size:32px; margin-bottom:10px;">🟢</div>
-<p id="sptConfirmMsg" style="font-size:12px; color:#ddd; line-height:1.5; margin-bottom:12px;">Spotify is playing on another speaker.<br>Transfer playback to this room?</p>
-<div id="sptTakeoverHint" style="font-size:10px; color:#00ffcc; margin-bottom:14px; background:#002222; border:1px solid #00aaaa; border-radius:4px; padding:6px 8px; line-height:1.4;">💡 <b>Different accounts:</b> If the other room uses a different Spotify account, tap <b>TRANSFER</b> and both rooms will play simultaneously without pausing.</div>
-<div style="display:flex; gap:10px; justify-content:center;">
-<button type="button" id="btnSptCancel" class="btn-sleep" style="flex:1; border-color:#888; color:#aaa; margin:0; padding:10px 0; font-size:11px;" onclick="closeSptConfirmModal()">
-✖ CANCELAR
-</button>
-<button type="button" class="btn-sleep" id="sptConfirmOkBtn" style="flex:1; border-color:#1db954; color:#fff; background:#1db954; margin:0; padding:10px 0; font-size:11px; font-weight:bold;" onclick="confirmSptTakeover()">
-▶ TRANSFERIR
-</button>
-</div>
-</div>
-</div>
 
 <div id="settingsModal" class="settings-modal" onclick="if(event.target===this)closeSettings();">
 <div class="radio-container">
@@ -320,11 +305,6 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 
 </details>
 <div id="n7AdvancedRows" style="display:none;">
-<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:2px;">
-<span id="lbl_n7_long_press" style="font-size:11px; color:#ddd;">Save with a long press</span>
-<input type="checkbox" id="chkN7_long_press" onchange="setN7FlagUI('long_press', this.checked)" style="accent-color:#b388ff;">
-</div>
-<div id="lbl_n7_long_press_desc" style="font-size:9px; color:#777; margin-bottom:8px;">While Spotify is playing, hold any preset for 3 s ("Action not available") and, within the next 10 s, tap the preset to save to. What was playing is saved there and keeps playing.</div>
 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:2px;">
 <span id="lbl_n7_spotify_true" style="font-size:11px; color:#ffcc00;">Native mode (speaker's own Spotify)</span>
 <input type="checkbox" id="chkN7_spotify_true" onchange="setN7FlagUI('spotify_true', this.checked)" style="accent-color:#ffcc00;">
@@ -838,7 +818,7 @@ By configuring these simple steps, it is exactly like having the original Bose C
 <b style="color:#ffcc00;">🟡 NATIVE MODE (gear &gt; Mode &amp; speakers)</b><br>
 The STPro does what the Bose cloud used to do: each speaker has its own Spotify and its presets are stored NATIVELY on the speaker, which plays them by itself. Presets are shared by the whole house (per account): save what is playing by holding a preset 3 s (beep) or from this WebApp and the STPro copies it to the others. A speaker that was off gets them back when it returns.<br>
 Automatic Bose account: if any speaker keeps its original Bose account, the STPro adopts it and passes it to the others (one by one, in standby; each restarts ~1 min). If there is none, it uses the STPro one. A speaker with an account (🔵) can also be <b>Re-pointed</b> by hand in <b>Mode &amp; speakers</b>.<br>
-<span style="color:#ffcc00;">Note:</span> this mode is <b>100% local</b>: the speaker reaches the STPro by its IP, with no internet needed for names. sslip.io / nip.io names remain only as a fallback under <b>Advanced</b>.
+<span style="color:#ffcc00;">Note:</span> this mode is <b>100% local</b>: the only change in the speaker is its server address, from the Bose cloud to the STPro (by its IP). There is nothing else to configure.
 </div>
 <div style="background:#0a180d; border:1px solid #1db954; padding:9px 10px; margin-bottom:8px; border-radius:5px; box-shadow:0 0 8px rgba(29,185,84,0.2);">
 <b style="color:#1db954; font-size:12px;">1. LINK SPOTIFY</b><br>
@@ -856,12 +836,12 @@ Linking your account lets the physical buttons 1 to 6 of your speakers play your
 • <b style="color:#ff6666;">Required:</b> open the <b>User Management</b> tab of your app and add <b>your own name and the email of your Spotify account</b> (and of anyone else who will link, up to 5). Without this Spotify answers <b>403</b> and nothing plays.<br>
 • In <b>Basic Information</b> copy the <b>Client ID</b>.<br>
 • In ⚙ ➔ <b>SPOTIFY OPTIONS</b>: paste the <b>Client ID</b>. The <b>Client Secret</b> is not needed (leave it empty). Click <b>SAVE</b>, then <b>LINK</b>, and accept every permission on the Spotify page.<br>
-• The sign-in page only forwards the one-time code back to your STPro on your home network. Tokens are stored only in your ESP32.<br>
-<div style="margin-top:8px; font-size:10.5px; color:#fff; font-weight:bold;">🟢 1-CLICK (only if this build has a public Client ID):</div>
-• If the green <b>[ 🟢 CONNECT WITH SPOTIFY ]</b> button is shown, it uses a shared app. Spotify limits apps in development mode to 5 listed users, so your own app is the reliable option.
+• The sign-in page only forwards the one-time code back to your STPro on your home network. Tokens are stored only in your ESP32.
 </div>
 <div style="background:#181000; border:1px solid #ffaa00; padding:8px 10px; margin-bottom:8px; border-radius:5px; box-shadow:0 0 8px rgba(255,170,0,0.2);">
 <b style="color:#ffaa00; font-size:11px;">2. PAIR NEW OR RESET SPEAKERS</b><br>
+• A speaker that is already on your home Wi-Fi needs nothing: the STPro finds it and sets it up automatically.<br>
+• A new or reset speaker can join your Wi-Fi with the original <b>Bose SoundTouch app</b>, as always, or from the STPro:<br>
 • Factory-reset the speaker, then in ⚙ ➔ <b>MODE &amp; SPEAKERS</b> ➔ <b>➕ NEW OR RESET SPEAKER</b> click <b>SCAN</b> and <b>SET UP</b>: the STPro joins the speaker setup network and gives it your Wi-Fi, a name, the account and the server address. The STPro is off your network for about 2 minutes meanwhile.<br>
 • <b>💡 If it doesn't respond in Spotify:</b> Unplug for 15s, reconnect, and cast any track from the official Spotify app for 2s to wake the chipset.
 </div>
@@ -1085,7 +1065,6 @@ const I18N = {
     CLOSE: "✖ CLOSE",
     AWAITING: "AWAITING...",
 
-    SPT_TAKEOVER_MSG: "Spotify is playing on another speaker.<br>Transfer playback to this room?",
     CANCEL: "✖ CANCEL",
     TRANSFER: "▶ TRANSFER",
 
@@ -1145,8 +1124,6 @@ const I18N = {
     SELECTED_SPEAKER: "SELECTED SPEAKER",
     RENAME_SPEAKER: "✏️ RENAME SPEAKER",
     ACTIONS_PRESETS: "ACTIONS & PRESETS",
-    AUTO_PUSH: "Auto-push on startup:",
-    AUTO_PUSH_DESC: "Optional: Syncs presets on every ESP32 reboot.",
     SYNC_PRESETS: "💾 SYNC 6 PRESETS TO SPEAKER",
     REBOOT_SPEAKER: "🔄 REBOOT SPEAKER",
     SEC_WIFI_HDR: "📶 WI-FI NETWORK",
@@ -1210,8 +1187,6 @@ const I18N = {
     RADIO_URL_HTTPS_WARN: "The URL is https://. Some speakers cannot open it (old system). Save anyway?",
     RADIO_URL_SAVED: "✅ Radio '{name}' saved to preset {n}.",
     RADIO_URL_ERR: "Error saving the radio: ",
-    N7_LONG_PRESS: "Save with long press",
-    N7_LONG_PRESS_DESC: "While Spotify plays, hold any preset for 3 s (\"Action not available\") and, within the next 10 s, tap the preset to save into. What was playing is saved there and keeps playing.",
     N7_AUTO_REPOINT: "Reconnect speakers if the IP changes",
     N7_AUTO_REPOINT_DESC: "If the router gives the ESP32 a new IP, speakers connected to the server are re-pointed automatically, one at a time and only in standby.",
     N7_FAST_PRESET: "Fast preset response",
@@ -1295,8 +1270,7 @@ const I18N = {
     BTN_TELEM_LOGS: "📋 VIEW LOGS",
     LBL_OTA_DESC: "Wirelessly update the ESP32 over Wi-Fi by selecting the compiled binary file (<b>.bin</b>).",
     LBL_OTA_EMERGENCY: "💡 Direct emergency fallback: <a href=\"/update\" style=\"color:#00ffff; text-decoration:underline;\">/update</a> (or <code style=\"color:#ff88dd;\">http://soundtouch.local/update</code>)",
-    BTN_REBOOT_ESP: "🔄 REBOOT ESP32 (PRESERVE MEMORY)",
-    SPT_TAKEOVER_HINT: "💡 <b>Different accounts:</b> If the other room uses a different Spotify account, tap <b>TRANSFER</b> and both rooms will play simultaneously without pausing."
+    BTN_REBOOT_ESP: "🔄 REBOOT ESP32 (PRESERVE MEMORY)"
   }
 };
 
@@ -1334,10 +1308,6 @@ function applyLanguage(lang) {
   let optBtn = document.getElementById('src_opt');
   if (optBtn) optBtn.title = "Options & Comfort";
 
-  setHtml('sptConfirmMsg', t('SPT_TAKEOVER_MSG'));
-  setHtml('sptTakeoverHint', t('SPT_TAKEOVER_HINT'));
-  setTxt('btnSptCancel', t('CANCEL'));
-  setTxt('sptConfirmOkBtn', t('TRANSFER'));
 
   setTxt('lbl_settings_hdr', t('SETTINGS_HDR'));
   setTxt('lbl_lang_title', t('LANG_TITLE'));
@@ -1442,7 +1412,7 @@ function applyLanguage(lang) {
   setPh('radioUrlImage', t('RADIO_URL_IMG_PH'));
   setTxt('btnRadioUrlSave', t('RADIO_URL_SAVE'));
   setHtml('lbl_radio_url_note', t('RADIO_URL_NOTE'));
-  ['LONG_PRESS', 'AUTO_REPOINT', 'FAST_PRESET', 'SPOTIFY_TRUE'].forEach(k => {
+  ['AUTO_REPOINT', 'FAST_PRESET', 'SPOTIFY_TRUE'].forEach(k => {
     setTxt('lbl_n7_' + k.toLowerCase(), t('N7_' + k));
     setTxt('lbl_n7_' + k.toLowerCase() + '_desc', t('N7_' + k + '_DESC'));
   });
@@ -1654,7 +1624,6 @@ function speakerSourceDotHtml(r, forceKind) {
   return `<div class="zone-live-dot" style="width:8px; height:8px; border-radius:50%; background:${c}; box-shadow:0 0 7px ${c}; flex-shrink:0;" title="${speakerSourceTitle(kind)}"></div>`;
 }
 let radarAlarmSpeaker = "";
-let pendingSptAction = null;
 let activeSleepMins = 0;
 let isSeeking = false;
 let seekWatchdogTimer = null;
@@ -2058,7 +2027,7 @@ async function loadN7FlagsUI() {
   try {
     let r = await fetch(`bose.php?action=get_n7_flags&t=${Date.now()}`);
     let d = await r.json();
-    ['long_press', 'spotify_true', 'yellow_autoclear'].forEach(k => {
+    ['spotify_true', 'yellow_autoclear'].forEach(k => {
       let chk = document.getElementById('chkN7_' + k);
       if (chk && d[k] !== undefined) chk.checked = !!d[k];
     });
@@ -4513,98 +4482,7 @@ function playRadio(url, name, origin, img) {
   fetch(`bose.php?action=play_radio&val=${encodeURIComponent(url)}&name=${encodeURIComponent(name)}${originParam}${imgParam}&ip=${ip}&t=${Date.now()}`)
     .then(() => { setTimeout(() => { isToggling = false; pollAll(true); }, 3000); });
 }
-function getActiveOtherSpotifySpeaker() {
-  return null;
-  const currentIp = getCurrentIP();
-  if (!Array.isArray(networkRadar)) return null;
-  const currentSpeaker = Array.isArray(allSpeakers) ? allSpeakers.find(s => s.ip === currentIp) : null;
-  const currentMac = currentSpeaker && currentSpeaker.mac ? currentSpeaker.mac.replace(/:/g, '').toUpperCase() : "";
-
-  const myRadar = networkRadar.find(x => x.ip === currentIp || (currentMac && (x.mac || "").replace(/:/g, '').toUpperCase() === currentMac));
-  const myMaster = myRadar ? (myRadar.masterMac || "").replace(/:/g, '').toUpperCase() : (myCurrentMaster || "");
-  const mySlaves = (myRadar && myRadar.slaves) ? myRadar.slaves.split(',').map(m => m.replace(/:/g, '').toUpperCase()).filter(Boolean) : [];
-
-  for (const spk of networkRadar) {
-    if (!spk || spk.ip === currentIp) continue;
-    const spkMac = (spk.mac || "").replace(/:/g, '').toUpperCase();
-    const spkMaster = (spk.masterMac || "").replace(/:/g, '').toUpperCase();
-
-    if (Array.isArray(currentSlaves) && currentSlaves.includes(spk.ip)) continue;
-    if (currentMac && spkMaster && spkMaster === currentMac) continue;
-    if (spkMac && mySlaves.includes(spkMac)) continue;
-    if (currentMac && spkMac && typeof globalZones === 'object' && globalZones && globalZones[spkMac] === currentMac) continue;
-
-    if (myMaster && spkMac && myMaster === spkMac) continue;
-    if (spk.isMaster && spk.slaves && currentMac && spk.slaves.replace(/:/g, '').toUpperCase().includes(currentMac)) continue;
-    if (currentMac && spkMac && typeof globalZones === 'object' && globalZones && globalZones[currentMac] === spkMac) continue;
-
-    if (myMaster && spkMaster && myMaster === spkMaster) continue;
-    if (myMaster && spkMac && typeof globalZones === 'object' && globalZones && globalZones[spkMac] === myMaster) continue;
-
-    const src = (spk.source || "").toUpperCase();
-    const state = (spk.state || "").toUpperCase();
-    if (src.indexOf("SPOTIFY") !== -1 && (state === "PLAY_STATE" || state === "BUFFERING_STATE")) {
-      if (spk.activeUser && currentSpotUser && spk.activeUser.toLowerCase() !== currentSpotUser.toLowerCase()) {
-        continue;
-      }
-      let displayName = spk.name || spk.ip;
-      if (spk.isSlave && spkMaster) {
-        const masterSpk = (Array.isArray(allSpeakers) ? allSpeakers.find(s => (s.mac || "").replace(/:/g, '').toUpperCase() === spkMaster) : null) ||
-                          networkRadar.find(r => (r.mac || "").replace(/:/g, '').toUpperCase() === spkMaster);
-        if (masterSpk) {
-          displayName = `${masterSpk.name || spkMaster} (+ Link Node)`;
-        }
-      } else if (spk.isMaster && spk.slaves) {
-        displayName = `${spk.name} (+ Link Node)`;
-      }
-      return {
-        ...spk,
-        name: displayName
-      };
-    }
-  }
-  return null;
-}
-
-function showSptConfirmModal(otherSpk, onConfirm) {
-  pendingSptAction = onConfirm;
-  const currentSpeaker = Array.isArray(allSpeakers) ? allSpeakers.find(s => s.ip === getCurrentIP()) : null;
-  const currentName = escHtml(currentSpeaker ? currentSpeaker.name : ("this room"));
-  const otherName = escHtml(otherSpk.name || otherSpk.ip);
-  const trackInfo = otherSpk.track ? (` (playing <i>${escHtml(otherSpk.track)}</i>)`) : "";
-
-  const msgEl = document.getElementById('sptConfirmMsg');
-  if (msgEl) {
-    msgEl.innerHTML = `Spotify is currently playing on <b>${otherName}</b>${trackInfo}.<br><br>Transfer playback to <b>${currentName}</b> and pause the other room?`;
-  }
-  const modal = document.getElementById('sptConfirmModal');
-  if (modal) modal.style.display = 'flex';
-}
-
-function closeSptConfirmModal() {
-  pendingSptAction = null;
-  const modal = document.getElementById('sptConfirmModal');
-  if (modal) modal.style.display = 'none';
-}
-
-function confirmSptTakeover() {
-  const modal = document.getElementById('sptConfirmModal');
-  if (modal) modal.style.display = 'none';
-  if (typeof pendingSptAction === 'function') {
-    const act = pendingSptAction;
-    pendingSptAction = null;
-    act();
-  }
-}
-
-async function playSpotifyUri(uri, bypassConfirm = false) {
-  if (!bypassConfirm) {
-    let otherSpt = getActiveOtherSpotifySpeaker();
-    if (otherSpt) {
-      showSptConfirmModal(otherSpt, () => playSpotifyUri(uri, true));
-      return;
-    }
-  }
+async function playSpotifyUri(uri) {
   setTimeout(() => {
     closeSearchModal();
     closeSptMenu();
@@ -4733,7 +4611,7 @@ async function deletePresetUI(num, ip, mac, btn) {
   loadPresetsInfo(ip, mac);
   setTimeout(() => { document.getElementById('npArtist').style.color = "#0f0"; pollAll(true); }, 4000);
 }
-async function handlePresetClick(num, bypassConfirm = false) {
+async function handlePresetClick(num) {
 const ip  = getCurrentIP();
 const mac = getCurrentMac();
 let btn = document.getElementById(`pbtn_${num}`);
@@ -4770,16 +4648,6 @@ setTimeout(() => { isToggling = false; document.getElementById('npArtist').style
 });
 } else {
 let p = presetsMap[num];
-let isSpotify = (p && p.source === "SPOTIFY") || (p && p.uri && p.uri.startsWith("spotify:"));
-if (isSpotify && !bypassConfirm) {
-  try {
-    let otherSpt = getActiveOtherSpotifySpeaker();
-    if (otherSpt) {
-      showSptConfirmModal(otherSpt, () => handlePresetClick(num, true));
-      return;
-    }
-  } catch(e) { console.debug("Spt confirm err:", e); }
-}
 let flashColor = (num > 6) ? '#ff8800' : '#00ff66';
 if (btn) {
   btn.style.background = flashColor; btn.style.color = '#000';

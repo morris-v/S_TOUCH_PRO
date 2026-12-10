@@ -1259,6 +1259,8 @@ bool isN7FlagEnabled(int idx) {
   if (idx < 0 || idx >= N7_FLAG_COUNT) return false;
   if (idx == N7_FLAG_SPOTIFY_TRUE) return true;
   if (idx == N7_FLAG_FAST_PRESET || idx == N7_FLAG_SPOTIFY_RETRY) return false;
+  // The old "hold 3 s, then tap a preset within 10 s" save mode is retired: the speaker saves natively with a 3 s hold.
+  if (idx == N7_FLAG_LONGPRESS) return false;
   if (idx == N7_FLAG_REPOINT || idx == N7_FLAG_AUTO_UPGRADE) return isStproServerMaster();
   if (!n7FlagsLoaded) loadN7Flags();
   return n7FlagValues[idx];

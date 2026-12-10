@@ -76,7 +76,7 @@ In more detail:
 | Piece | Role |
 |---|---|
 | Local server (port 80) | Answers the speaker requests that used to go to the cloud: account and device registration, presets, source providers, service availability, streaming tokens. |
-| Server address | Each speaker keeps a setting with the address of its server. S_TOUCH_PRO changes **only that setting** (and returns it to the factory value on request). Supported forms: local `s.t@<ip>` (default, no internet needed), `sslip.io`/`nip.io` names, or plain IP. |
+| Server address | Each speaker keeps a setting with the address of its server. S_TOUCH_PRO changes **only that setting** (and returns it to the factory value on request). It goes from the Bose cloud to the STPro on your network (`s.t@<ip>`, 100% local, no internet needed). |
 | Speaker setup socket (8080) | Used for first setup of new or reset speakers (Wi-Fi, name, account) and to listen to button presses in real time. |
 | Spotify Connect (8200) | Hands the Spotify session to the speaker when needed, so its own Spotify module can play. |
 | SSDP / UPnP | Speaker discovery; UPnP is the fallback for radio streams a speaker will not take natively. |
@@ -101,11 +101,40 @@ S_TOUCH_PRO is one of those independent tools. It controls the speakers through 
 
 ### Your own SoundTouch server for a few dollars
 
+**For a few dollars and a try, you can bring your whole Bose® SoundTouch® ecosystem back to life, and more.**
+
 An ESP32-C3 SuperMini costs about **3 to 5 USD** (search for "ESP32-C3 SuperMini" on [AliExpress](https://www.aliexpress.com/w/wholesale-esp32-c3-supermini.html) or [Amazon](https://www.amazon.com/s?k=esp32-c3+supermini); prices vary by store and country). For that you get your own server for your speakers, as Bose ran in the cloud before the shutdown:
 
 - **minimal power use** (well under 1 W, about the same as a phone charger on standby);
 - **100% independent**: no PC, no phone and no other device has to stay on;
 - **no maintenance**: it starts on its own within seconds after a power cut and picks up where it left off.
+
+### No soldering, no wires
+
+The board needs no wires, no soldering and no other parts. Flash it once from the [web installer](https://morris-v.github.io/S_TOUCH_PRO/flash/), plug it into any USB charger (directly, with a small USB-C adapter as in the photos, or with a short cable) and that is all.
+
+For a cleaner look, put it in a small case: you can 3D-print one from [Thingiverse](https://www.thingiverse.com/search?q=esp32-c3+supermini+case) or buy one on [Amazon](https://www.amazon.com/s?k=esp32-c3+supermini+case) or [AliExpress](https://www.aliexpress.com/w/wholesale-esp32-c3-supermini-case.html).
+
+<table>
+<tr>
+<td width="25%"><img src="docs/media/c3-board.jpg" alt="The ESP32-C3 SuperMini board, smaller than a coin, with nothing soldered to it"><br><b>The board.</b> Nothing soldered.</td>
+<td width="25%"><img src="docs/media/c3-on-charger.jpg" alt="The bare board plugged into a phone charger through a small USB-C adapter"><br><b>On a charger.</b> That is the whole setup.</td>
+<td width="25%"><img src="docs/media/c3-case-on-charger.jpg" alt="The board inside a small black 3D-printed case on a phone charger"><br><b>In a case.</b> 3D-printed or bought.</td>
+<td width="25%"><img src="docs/media/c3-case-in-wall.jpg" alt="The STPro in its case, plugged into a wall outlet, its red light on"><br><b>Running.</b> Plugged in and forgotten.</td>
+</tr>
+</table>
+
+## Why is it free?
+
+Like every Bose SoundTouch owner, I was left with speakers that lost their service when the cloud was shut down. With S_TOUCH_PRO I solved it at home: my whole ecosystem works again, just as it did before the shutdown.
+
+The SoundTouch line is discontinued, so the best thing to do with these speakers is to give them back their full use. That is why I share it for free, with everyone who has the same problem I had.
+
+It took several months of work, from version 1.0 to this V15.0, to make the experience as simple as possible: automatic, reliable and ready for any SoundTouch owner. New 15.x versions will come from your reports and suggestions: open an [issue](../../issues) if something fails or could be better.
+
+### No technical experience needed
+
+You do not need to know anything about boards, electronics or programming. Every step is simple and explained: install from the browser with one click, join a Wi-Fi network with your phone and follow the WebApp. If you can set up a new phone, you can do this.
 
 ## Quick start
 

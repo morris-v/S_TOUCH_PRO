@@ -263,6 +263,9 @@ bool getSpeakerZeroConfInfo(const String& ip, String& outDevId, String& outRemot
       char c = client.read();
       if (resp.length() < 1024) resp += c;
     }
+    // The speaker keeps the connection open: stop waiting once the whole JSON is here.
+    if (resp.endsWith("}") && resp.indexOf("\"activeUser\":\"") != -1) break;
+    delay(2);
   }
   client.stop();
 
@@ -278,13 +281,15 @@ bool getSpeakerZeroConfInfo(const String& ip, String& outDevId, String& outRemot
     int e = resp.indexOf("\"", s);
     if (e != -1) outRemoteName = resp.substring(s, e);
   }
+  bool userRead = false;
   int uPos = resp.indexOf("\"activeUser\":\"");
   if (uPos != -1) {
     int s = uPos + 14;
     int e = resp.indexOf("\"", s);
-    if (e != -1) outActiveUser = resp.substring(s, e);
+    if (e != -1) { outActiveUser = resp.substring(s, e); userRead = true; }
   }
-  return (outDevId.length() > 0);
+  // A partial reply (deviceID but no activeUser) is "no answer", not "speaker without a user".
+  return (outDevId.length() > 0 && userRead);
 }
 
 bool resetZeroConfUsers(const String& target_ip) {
@@ -389,14 +394,39 @@ void queueZeroConfPrime(const String& ip) {
   }
 }
 
+// Background priming must never touch a speaker that is on: an addUser with the same account closes the current Spotify
+// session and stops the music. Returns 1 = standby, 0 = on, -1 = no answer.
+static int zcPrimeIsStandby(const String& ip) {
+  HTTPClient h;
+  h.begin("http://" + ip + ":8090/now_playing");
+  h.setConnectTimeout(1000);
+  h.setTimeout(1200);
+  int r = -1;
+  if (h.GET() == 200) {
+    String x = h.getString();
+    if (x.indexOf("<nowPlaying") != -1) r = (x.indexOf("source=\"STANDBY\"") != -1) ? 1 : 0;
+  }
+  h.end();
+  return r;
+}
+
 void loopZeroConfPrime() {
   if (pendingPrimesCount == 0) return;
   unsigned long now = millis();
   for (int i = 0; i < pendingPrimesCount; i++) {
     if ((long)(now - pendingPrimes[i].triggerTime) >= 0) {
       String ip = pendingPrimes[i].ip;
-      Serial.printf("[ZC8200] Cebando %s...\n", ip.c_str());
-      bool ok = primeZeroConfSpotify(ip);
+      Serial.printf("[ZC8200] Priming %s...\n", ip.c_str());
+      extern void addSystemLog(const String& tag, const String& msg);
+      int sb = zcPrimeIsStandby(ip);
+      bool ok = false;
+      if (sb == 0) {
+        addSystemLog("ZC8200", "Background Spotify session for " + ip + " skipped: the speaker is on");
+        ok = true; // drop it from the queue; the radar asks again in 10 min if it is still needed
+      } else if (sb == 1) {
+        ok = primeZeroConfSpotify(ip);
+        addSystemLog("ZC8200", "Background Spotify session for " + ip + (ok ? ": OK" : ": no answer"));
+      }
       if (ok || pendingPrimes[i].retriesLeft <= 0) {
         for (int j = i; j < pendingPrimesCount - 1; j++) {
           pendingPrimes[j] = pendingPrimes[j + 1];
@@ -503,7 +533,7 @@ void primeSpeaker(String target_ip, String uri, int initialVolume = 0, bool isPh
     httpVol.addHeader("Content-Type", "text/xml");
     httpVol.POST("<volume>" + String(initialVolume) + "</volume>");
     httpVol.end();
-    Serial.printf("[PRIMER] 🔊 Volumen ajustado a %d%%\n", initialVolume);
+    Serial.printf("[PRIMER] 🔊 Volume set to %d%%\n", initialVolume);
   }
 
   Serial.printf("[PRIMER] Speaker: '%s' (IP: %s | HW DevID: %s | Session: '%s')\n",

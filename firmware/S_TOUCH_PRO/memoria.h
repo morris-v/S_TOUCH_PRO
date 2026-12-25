@@ -199,7 +199,9 @@ void initMemoria() {
 
 // NTP + local time zone. Called at boot, after every Wi-Fi reconnection and when the zone changes.
 void applyTimeZone() {
-  configTzTime(tz_posix.c_str(), "pool.ntp.org", "time.google.com");
+  // NTP servers by IP, no DNS lookup: the first connection after boot makes the ESP32 core clear the DNS cache without
+  // the lwIP lock. If the NTP lookup was still pending, the firmware crashed (assert udp_new_ip_type) and rebooted.
+  configTzTime(tz_posix.c_str(), "216.239.35.0", "216.239.35.4", "162.159.200.1"); // time.google.com x2, time.cloudflare.com
   Serial.println("[NTP] Time zone: " + tz_posix);
 }
 

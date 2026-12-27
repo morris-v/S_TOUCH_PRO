@@ -128,6 +128,7 @@ struct CachedSpeakerState {
   String activeUser;
   uint8_t failedPolls;
   bool isOffline;
+  unsigned long failSinceMs = 0;
   unsigned long offlineSince;
   unsigned long offlineTryMs = 0;
   unsigned long lastPrimeAttempt;
@@ -1334,8 +1335,12 @@ void loopBackgroundRadar() {
       return;
     }
 
-    radarSpeakers[radarPollIndex].failedPolls++;
-    if (radarSpeakers[radarPollIndex].failedPolls >= 4 && !radarSpeakers[radarPollIndex].isOffline) {
+    if (radarSpeakers[radarPollIndex].failedPolls < 250) radarSpeakers[radarPollIndex].failedPolls++;
+    if (radarSpeakers[radarPollIndex].failedPolls == 1) radarSpeakers[radarPollIndex].failSinceMs = millis();
+    // With the WebApp open 4 checks can fit in ~6 s: also ask for 20 s without an answer, so a short Wi-Fi drop
+    // does not take the speaker out of the lists.
+    if (radarSpeakers[radarPollIndex].failedPolls >= 4 && millis() - radarSpeakers[radarPollIndex].failSinceMs >= 20000UL &&
+        !radarSpeakers[radarPollIndex].isOffline) {
       String lostMac = radarSpeakers[radarPollIndex].mac;
       if (lostMac.length() >= 6 && lostMac != "UNKNOWN") {
         extern String discoverSpeakerIpByMac(const String& targetMac);
@@ -1351,6 +1356,8 @@ void loopBackgroundRadar() {
       }
       radarSpeakers[radarPollIndex].isOffline = true;
       radarSpeakers[radarPollIndex].offlineSince = millis();
+      { extern void addSystemLog(const String& tag, const String& msg);
+        addSystemLog("RADAR", "🔌 '" + radarSpeakers[radarPollIndex].name + "' (" + targetIp + ") stopped answering (HTTP " + String(npCode) + "): marked OFFLINE"); }
       Serial.printf("[RADAR] Speaker '%s' (%s) did not answer 4 checks and has no WS 8080. Marked OFFLINE (retry every 10 min)\n",
                     radarSpeakers[radarPollIndex].name.c_str(), targetIp.c_str());
     }
@@ -2936,6 +2943,7 @@ bool initialRadarScanCompleted = false;
 
 void handleRadar() {
   registrarActividadWeb();
+  { extern void ssdpKickDiscovery(); ssdpKickDiscovery(); }
 
   if (initialRadarScanCompleted && radarSpeakerCount > 0 && !serverApp.hasArg("force")) {
     String json = "[";
@@ -4307,7 +4315,11 @@ void handleBose() {
     last_known_ip = ip;
     preferencias.putString("last_ip", ip);
     gabboListener.registerSpeaker(ip);
-    registerRadarSpeaker(ip, "", mac);
+    // A page asking about a speaker does not prove it is alive: only add the one that is missing or has no MAC yet.
+    bool inRadar = false;
+    for (int i = 0; i < radarSpeakerCount; i++)
+      if (radarSpeakers[i].ip == ip) { inRadar = radarSpeakers[i].mac.length() >= 10; break; }
+    if (!inRadar) registerRadarSpeaker(ip, "", mac);
   }
   String val    = serverApp.arg("val");
   String id     = serverApp.arg("id");
@@ -4579,6 +4591,15 @@ void handleBose() {
   }
 
   if (ip == "") { serverApp.send(400, "text/plain", String("Missing IP")); return; }
+  // The selected speaker is offline: empty answer at once (same as a failed read) and one real try every 10 s.
+  if ((action == "now_playing" || action == "get_volume") && isSpeakerConfirmedOfflineByRadar(ip)) {
+    static unsigned long offAskMs = 0;
+    if (action != "now_playing" || (offAskMs != 0 && millis() - offAskMs < 10000UL)) {
+      serverApp.send(200, "text/xml", "");
+      return;
+    }
+    offAskMs = millis();
+  }
   HTTPClient http;
   http.setConnectTimeout(1500);
   String url = "http://" + ip + ":8090/";
@@ -4589,6 +4610,7 @@ void handleBose() {
     int code = http.GET();
     String npXml = (code == 200) ? http.getString() : "";
     http.end();
+    if (code == 200 && isSpeakerConfirmedOfflineByRadar(ip)) registerRadarSpeaker(ip, "", mac); // it answered: it is back
 
     bool isLir = npXml.indexOf("source=\"LOCAL_INTERNET_RADIO\"") != -1;
     if (npXml.indexOf("source=\"UPNP\"") != -1 || npXml.indexOf("source=\"INTERNET_RADIO\"") != -1 || isLir) {

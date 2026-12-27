@@ -80,6 +80,11 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 .zone-item.active{border-color:#0f0;color:#fff;}.zone-item span{color:#0f0;font-weight:bold;font-size:18px;}
 @keyframes holdProgress{0%{background:#000;border-color:#222;}100%{background:#002611;border-color:#00ff66;box-shadow:0 0 12px rgba(0,255,102,0.5);}}
 @keyframes holdUnlink{0%{background:#000;border-color:#0f0;}100%{background:#260505;border-color:#ff4444;box-shadow:0 0 12px rgba(255,68,68,0.5);}}
+.node-mode-hdr{font-size:13px;}.node-mode-hdr.clickable{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:6px 0;transition:color 0.2s,text-shadow 0.2s;}
+@media (hover:hover){.node-mode-hdr.clickable:not(.transfer):hover{color:#0f0;text-shadow:0 0 8px rgba(0,255,102,0.6);}}
+.node-mode-hdr.clickable:not(.transfer):active,.node-mode-hdr.clickable.node-tap:not(.transfer){color:#0f0;text-shadow:0 0 8px rgba(0,255,102,0.6);}.node-mode-hdr.transfer{color:#ffaa00;text-shadow:0 0 7px rgba(255,170,0,0.45);}
+.zone-item.transfer-opt{border-color:#ffaa00;box-shadow:0 0 7px rgba(255,170,0,0.3);color:#ffcc66;}.zone-item.node-tap{background:#2a1c00;box-shadow:0 0 14px rgba(255,170,0,0.7);}.zone-item.transfer-opt span{color:#ffaa00;}
+#speakerSelect.spk-off{color:#777 !important;}
 .zone-item.holding{animation:holdProgress 0.95s linear forwards !important;}
 .zone-item.holding-unlink{animation:holdUnlink 0.95s linear forwards !important;}
 .settings-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:15px 10px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;box-sizing:border-box;}
@@ -506,41 +511,6 @@ input[type=range]:disabled::-webkit-slider-thumb{background:#555;}
 <div class="modal-hdr">
 <h2 id="lbl_opt_hdr" style="color:#00e5ff; margin:0; font-size:15px; letter-spacing:1px; text-shadow:0 0 10px rgba(0,229,255,0.4);">🎛️ OPTIONS &amp; COMFORT</h2>
 <button class="pb-btn" style="color:#888; font-size:14px; padding:2px 8px;" onclick="closeOptModal()">✖</button>
-</div>
-<div class="accordion-item" style="border: 1px solid #0077b6; border-radius:4px; margin-bottom:8px; background:#081622;">
-<button type="button" class="accordion-hdr" style="color:#f0f6fc; display:flex; justify-content:space-between; align-items:center;" onclick="toggleAccordion('sec_handoff')">
-<span id="lbl_sec_handoff_hdr">🔀 ROOM HANDOFF (FOLLOW ME)</span>
-<span id="sec_handoff_arrow" class="acc-arrow" style="color:#00e5ff;">▶</span>
-</button>
-<div id="sec_handoff" class="accordion-body">
-
-<div id="lbl_handoff_hint" style="font-size:9px; color:#88a0b8; margin-bottom:6px; text-align:center;">Tap FROM to change speaker; tap TO to choose where the music goes.</div>
-<div style="display:flex; align-items:stretch; gap:6px; margin-bottom:8px;">
-<button type="button" id="btnHandoffOrigin" onclick="cycleHandoffOrigin()" style="flex:1; min-width:0; background:#001826; border:2px solid #00ff66; border-radius:6px; padding:10px 6px; color:#e0f2fe; font-family:monospace; cursor:pointer; text-align:center;">
-<div id="lbl_handoff_origin_title" style="font-size:9px; color:#88a0b8; font-weight:bold; letter-spacing:1px;">FROM</div>
-<div id="handoffOriginName" style="font-size:13px; color:#00ff66; font-weight:bold; margin:4px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Nothing is playing</div>
-<div id="handoffOriginInfo" style="font-size:9px; color:#7dd3fc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Play music on a speaker first</div>
-</button>
-<div style="display:flex; align-items:center; font-size:20px; color:#00e5ff;">➜</div>
-<button type="button" id="btnHandoffTarget" onclick="openHandoffTargetPicker()" style="flex:1; min-width:0; background:#001826; border:2px solid #00e5ff; border-radius:6px; padding:10px 6px; color:#e0f2fe; font-family:monospace; cursor:pointer; text-align:center;">
-<div id="lbl_handoff_target_title" style="font-size:9px; color:#88a0b8; font-weight:bold; letter-spacing:1px;">TO</div>
-<div id="handoffTargetName" style="font-size:13px; color:#00e5ff; font-weight:bold; margin:4px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">--</div>
-<div id="handoffTargetInfo" style="font-size:9px; color:#7dd3fc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">No other speakers available</div>
-</button>
-</div>
-
-<div id="handoffTargetPicker" style="display:none; background:#000d16; border:1px solid #0077b6; border-radius:6px; padding:6px; margin-bottom:8px; max-height:40vh; overflow-y:auto;"></div>
-<div id="handoffConfirmBox" style="display:none; background:#001826; border:1px solid #00ff66; border-radius:6px; padding:8px; margin-bottom:8px; text-align:center;">
-<div id="handoffConfirmText" style="font-size:11px; color:#e0f2fe; margin-bottom:8px;"></div>
-<div style="display:flex; gap:8px;">
-<button type="button" id="btnHandoffConfirm" class="pb-btn" style="flex:1; border-color:#00ff66; color:#00ff66; padding:9px 0; font-size:12px;" onclick="confirmHandoffTransfer()">✔ CONFIRMAR</button>
-<button type="button" id="btnHandoffCancel" class="pb-btn" style="flex:1; border-color:#ff4444; color:#ff4444; padding:9px 0; font-size:12px;" onclick="cancelHandoffTransfer()">✖ CANCELAR</button>
-</div>
-</div>
-<div id="lbl_handoff_notice" style="background:#02121d; border:1px solid #004466; border-radius:4px; padding:6px 8px; font-size:9px; color:#7dd3fc; line-height:1.4; margin-bottom:10px;">🛡️ <b>Seamless:</b> Music instantly moves to the new room, and the source speaker gently powers off into Standby showing its clock.</div>
-<button id="btnExecuteHandoff" class="btn-sleep" style="display:none; border-color:#00e5ff; color:#00e5ff; background:#002436; padding:10px 0; font-size:12px; margin-bottom:0;" onclick="executeRoomHandoffUI()">⚡ TRANSFER MUSIC NOW</button>
-<div id="handoffStatusMsg" style="display:none; margin-top:8px; font-size:11px; text-align:center; font-weight:bold;"></div>
-</div>
 </div>
 <div class="accordion-item" style="border: 1px solid #0077b6; border-radius:4px; margin-bottom:8px; background:#081622;">
 <button type="button" class="accordion-hdr" style="color:#f0f6fc; display:flex; justify-content:space-between; align-items:center;" onclick="toggleAccordion('sec_sleep')">
@@ -1005,7 +975,7 @@ In tribute and recognition to the acoustic engineers and hardware designers at <
 </div>
 <div id="volumeContainer" class="multi-vol-container"></div>
 <div class="zone-container" id="zoneContainer">
-<div id="lbl_link_node_title" class="section-title" style="margin-top:0;">LINK_NODE_</div>
+<div id="lbl_link_node_title" class="section-title node-mode-hdr" style="margin-top:0;" ontouchstart="nodeTapStart(event, this)" ontouchmove="nodeTapMove(event, this)" ontouchcancel="nodeTapCancel(this)" ontouchend="if (nodeTapEnd(event, this)) toggleNodeMode()" oncontextmenu="return false;" onclick="toggleNodeMode()">LINK_NODE_</div>
 <div id="zoneList"></div>
 </div>
 <div style="display:flex; justify-content:center; align-items:center; margin-top:8px; margin-bottom:12px;">
@@ -1171,11 +1141,6 @@ const I18N = {
     ALARM_BTN_SAVE: "🔔 SAVE & ACTIVATE",
     ALARM_BTN_OFF: "✖ TURN OFF",
 
-    SEC_HANDOFF_HDR: "🔀 ROOM HANDOFF (FOLLOW ME)",
-    HANDOFF_ORIGIN_TITLE: "FROM",
-    HANDOFF_TRACK_TITLE: "Currently playing:",
-    HANDOFF_TARGET_TITLE: "TO",
-    HANDOFF_HINT: "Tap each button to change speaker.",
     N7_FLAGS_HDR: "🧪 FEATURES",
     RADIO_URL_TOGGLE: "➕ RADIO BY URL (CUSTOM PRESET)",
     RADIO_URL_NAME_PH: "Name (e.g. My radio)",
@@ -1214,25 +1179,9 @@ const I18N = {
     N7_MB_PREPARE_CONFIRM: "Prepare '{spk}' for the mini Bose server: it is paired with the house Bose account (the original one if any speaker has it; otherwise the STPro one) and restarts (~1 min).\n\n⚠️ If the speaker has its original account, it is REPLACED and cannot be undone: back it up first.\n\nContinue?",
     N7_MB_PREPARE_OK: "✅ Preparing '{spk}': it pairs and restarts by itself. In ~2 minutes it will have its own Spotify (result in the log).",
     N7_MB_PREPARE_ERR: "⚠️ Could not prepare: ",
-    HANDOFF_NONE_PLAYING: "Nothing is playing",
-    HANDOFF_NONE_PLAYING_INFO: "Play music on a speaker first",
-    HANDOFF_TAP_TO_CHANGE: "tap to change",
-    HANDOFF_STANDBY: "standby",
-    HANDOFF_PLAYING: "playing",
-    HANDOFF_SELECT_TARGET: "Choose a target speaker.",
-    HANDOFF_HINT2: "Tap FROM to change speaker; tap TO to choose where the music goes.",
-    HANDOFF_CHOOSE: "Choose speaker",
-    HANDOFF_CHOOSE_INFO: "tap to see the list",
-    HANDOFF_CONFIRM_Q: "Transfer the music from {from} to {to}?",
-    HANDOFF_CONFIRM: "✔ CONFIRM",
-    HANDOFF_CANCEL: "✖ CANCEL",
-    HANDOFF_NOTICE: "🛡️ <b>Seamless:</b> Music instantly moves to the new room, and the source speaker gently powers off into Standby showing its clock.",
-    HANDOFF_BTN: "⚡ TRANSFER MUSIC NOW",
     HANDOFF_NO_TARGETS: "No other speakers available",
     HANDOFF_TRANSFERRING: "Transferring music to ",
-    HANDOFF_SUCCESS: "Music successfully transferred!",
     HANDOFF_ERROR: "Transfer failed: ",
-    HANDOFF_NO_MUSIC: "No active music",
 
     RADIO_HDR: "📻 GLOBAL RADIO (12 SLOTS)",
     RADIO_TUNING: "📡 TUNING COMPATIBLE STATIONS...",
@@ -1384,13 +1333,6 @@ function applyLanguage(lang) {
   setTxt('btnSettingsClose', t('CLOSE'));
 
   setTxt('lbl_opt_hdr', t('OPT_HDR'));
-  setTxt('lbl_sec_handoff_hdr', t('SEC_HANDOFF_HDR'));
-  setTxt('lbl_handoff_origin_title', t('HANDOFF_ORIGIN_TITLE'));
-  setTxt('lbl_handoff_current_track_title', t('HANDOFF_TRACK_TITLE'));
-  setTxt('lbl_handoff_target_title', t('HANDOFF_TARGET_TITLE'));
-  setTxt('lbl_handoff_hint', t('HANDOFF_HINT2'));
-  setTxt('btnHandoffConfirm', t('HANDOFF_CONFIRM'));
-  setTxt('btnHandoffCancel', t('HANDOFF_CANCEL'));
   setTxt('lbl_sec_n7flags_hdr', t('SEC_N7FLAGS_HDR'));
   setTxt('btnModeClassic', '🔵 Classic');
   setTxt('btnModeBose', '🟡 Native mode');
@@ -1417,9 +1359,6 @@ function applyLanguage(lang) {
     setTxt('lbl_n7_' + k.toLowerCase() + '_desc', t('N7_' + k + '_DESC'));
   });
   setTxt('btnMiniBosePrepare', t('N7_MB_PREPARE'));
-  if (typeof renderHandoffButtons === 'function') renderHandoffButtons();
-  setHtml('lbl_handoff_notice', t('HANDOFF_NOTICE'));
-  setTxt('btnExecuteHandoff', t('HANDOFF_BTN'));
   setTxt('lbl_sec_sleep_hdr', t('SEC_SLEEP_HDR'));
   setTxt('lbl_sleep_ctrl_speaker', t('CONTROL_SPEAKER'));
   setTxt('btnSleepOff', t('TURN_OFF_TIMER'));
@@ -1902,7 +1841,7 @@ if (!isOpen && id === 'sec_n7flags') cloudSvcRefresh();
 if (!isOpen && id === 'sec_n7flags') loadN7FlagsUI();
 }
 function collapseAllOptAccordions() {
-  const optSections = ['sec_handoff', 'sec_sleep', 'sec_clock', 'sec_alarm', 'sec_comfort', 'sec_bass'];
+  const optSections = ['sec_sleep', 'sec_clock', 'sec_alarm', 'sec_comfort', 'sec_bass'];
   optSections.forEach(id => {
     const body = document.getElementById(id);
     const arrow = document.getElementById(id + '_arrow');
@@ -4073,14 +4012,8 @@ fetch('get_config').then(r => r.json()).then(data => {
     if (sel) sel.value = data.safe_vol_lvl;
   }
 }).catch(e => {});
-
-initHandoffSelection(currentIp);
-let hMsg = document.getElementById('handoffStatusMsg');
-if (hMsg) hMsg.style.display = 'none';
 }
 
-let handoffOriginIp = "";
-let handoffTargetIp = "";
 function handoffRadarOf(ip) {
   return (Array.isArray(networkRadar) ? networkRadar : []).find(x => x.ip === ip) || null;
 }
@@ -4091,177 +4024,12 @@ function handoffSpeakerName(ip) {
 }
 function handoffIsPlaying(ip) {
   let r = handoffRadarOf(ip);
-  if (!r) return false;
+  if (!r || r.isOffline) return false;
   let src = (r.source || "").toUpperCase();
   if (!src || src === 'STANDBY' || src === 'INVALID_SOURCE') return false;
   if (src === 'BLUETOOTH' || src.indexOf('AUX') !== -1) return false;
   if (r.isSlave) return false;
   return true;
-}
-function handoffOriginCandidates() {
-  let seen = new Set();
-  return (Array.isArray(allSpeakers) ? allSpeakers : []).filter(s => {
-    if (!s.ip || s.ip.length < 7 || seen.has(s.ip)) return false;
-    seen.add(s.ip);
-    return handoffIsPlaying(s.ip);
-  }).map(s => s.ip);
-}
-function handoffTargetCandidates() {
-  let seen = new Set();
-  return (Array.isArray(allSpeakers) ? allSpeakers : []).filter(s => {
-    if (!s.ip || s.ip.length < 7 || s.ip === handoffOriginIp || seen.has(s.ip)) return false;
-    seen.add(s.ip);
-    let r = handoffRadarOf(s.ip);
-    return !(r && r.isOffline);
-  }).map(s => s.ip);
-}
-function pickHandoffTarget() {
-  if (!handoffTargetCandidates().includes(handoffTargetIp)) handoffTargetIp = "";
-}
-function hideHandoffPanels() {
-  let p = document.getElementById('handoffTargetPicker'); if (p) p.style.display = 'none';
-  let c = document.getElementById('handoffConfirmBox'); if (c) c.style.display = 'none';
-}
-function initHandoffSelection(currentIp) {
-  let org = handoffOriginCandidates();
-  handoffOriginIp = org.includes(currentIp) ? currentIp : (org[0] || "");
-  handoffTargetIp = "";
-  hideHandoffPanels();
-  renderHandoffButtons();
-}
-function cycleHandoffOrigin() {
-  let org = handoffOriginCandidates();
-  handoffTargetIp = "";
-  hideHandoffPanels();
-  if (org.length === 0) { handoffOriginIp = ""; renderHandoffButtons(); return; }
-  let i = org.indexOf(handoffOriginIp);
-  handoffOriginIp = org[(i + 1) % org.length];
-  renderHandoffButtons();
-}
-function openHandoffTargetPicker() {
-  let p = document.getElementById('handoffTargetPicker');
-  if (!p) return;
-  if (p.style.display === 'block') { p.style.display = 'none'; return; }
-  let c = document.getElementById('handoffConfirmBox'); if (c) c.style.display = 'none';
-  if (!handoffOriginIp) { alert(t('HANDOFF_NONE_PLAYING')); return; }
-  let tg = handoffTargetCandidates();
-  if (tg.length === 0) { alert(t('HANDOFF_NO_TARGETS')); return; }
-  let html = '';
-  tg.forEach(ip => {
-    let st = handoffIsPlaying(ip) ? t('HANDOFF_PLAYING') : t('HANDOFF_STANDBY');
-    html += `<button type="button" class="pb-btn" style="display:flex; width:100%; justify-content:space-between; align-items:center; border-color:#005080; color:#00e5ff; padding:9px 8px; margin-bottom:4px; font-size:12px; text-align:left;" onclick="selectHandoffTarget('${ip}')">`
-          + `<span>➡️ ${escHtml(handoffSpeakerName(ip))}</span><span style="font-size:9px; color:#7dd3fc;">${escHtml(st)}</span></button>`;
-  });
-  p.innerHTML = html;
-  p.style.display = 'block';
-}
-function selectHandoffTarget(ip) {
-  handoffTargetIp = ip;
-  let p = document.getElementById('handoffTargetPicker'); if (p) p.style.display = 'none';
-  renderHandoffButtons();
-  let c = document.getElementById('handoffConfirmBox');
-  let txt = document.getElementById('handoffConfirmText');
-  if (txt) txt.innerHTML = t('HANDOFF_CONFIRM_Q')
-    .replace('{from}', '<b style="color:#00ff66;">' + escHtml(handoffSpeakerName(handoffOriginIp)) + '</b>')
-    .replace('{to}', '<b style="color:#00e5ff;">' + escHtml(handoffSpeakerName(ip)) + '</b>');
-  if (c) c.style.display = 'block';
-}
-function confirmHandoffTransfer() {
-  let c = document.getElementById('handoffConfirmBox'); if (c) c.style.display = 'none';
-  executeRoomHandoffUI();
-}
-function cancelHandoffTransfer() {
-  handoffTargetIp = "";
-  hideHandoffPanels();
-  renderHandoffButtons();
-}
-function handoffTrackText(ip) {
-  let r = handoffRadarOf(ip);
-  let track = r ? (r.track || "") : "";
-  let src = r ? (r.source || "") : "";
-  let label = (src === 'SPOTIFY') ? 'Spotify' : (src.indexOf('RADIO') !== -1 || src === 'TUNEIN') ? 'Radio' : src;
-  return track ? (label ? (label + ' · ' + track) : track) : (label || t('HANDOFF_PLAYING'));
-}
-function renderHandoffButtons() {
-  const setT = (id, v) => { let el = document.getElementById(id); if (el) el.innerText = v; };
-  let orgCount = handoffOriginCandidates().length;
-  if (handoffOriginIp && !handoffIsPlaying(handoffOriginIp)) handoffOriginIp = "";
-  if (!handoffOriginIp) {
-    setT('handoffOriginName', t('HANDOFF_NONE_PLAYING'));
-    setT('handoffOriginInfo', t('HANDOFF_NONE_PLAYING_INFO'));
-  } else {
-    setT('handoffOriginName', handoffSpeakerName(handoffOriginIp));
-    setT('handoffOriginInfo', handoffTrackText(handoffOriginIp) + (orgCount > 1 ? ' · ' + t('HANDOFF_TAP_TO_CHANGE') : ''));
-  }
-  let tgCount = handoffTargetCandidates().length;
-  if (tgCount === 0) {
-    setT('handoffTargetName', '--');
-    setT('handoffTargetInfo', t('HANDOFF_NO_TARGETS'));
-  } else if (!handoffTargetIp) {
-    setT('handoffTargetName', t('HANDOFF_CHOOSE'));
-    setT('handoffTargetInfo', t('HANDOFF_CHOOSE_INFO'));
-  } else {
-    setT('handoffTargetName', handoffSpeakerName(handoffTargetIp));
-    setT('handoffTargetInfo', handoffIsPlaying(handoffTargetIp) ? t('HANDOFF_PLAYING') : t('HANDOFF_STANDBY'));
-  }
-  let btnO = document.getElementById('btnHandoffOrigin');
-  if (btnO) btnO.style.borderColor = handoffOriginIp ? '#00ff66' : '#555';
-  let btnHand = document.getElementById('btnExecuteHandoff');
-  if (btnHand) {
-    let ok = !!(handoffOriginIp && handoffTargetIp);
-    btnHand.disabled = !ok;
-    btnHand.style.opacity = ok ? '1' : '0.4';
-  }
-}
-
-function executeRoomHandoffUI() {
-  const currentIp = handoffOriginIp;
-  if (!currentIp) { alert(t('HANDOFF_NONE_PLAYING')); return; }
-  if (!handoffTargetIp) { alert(t('HANDOFF_SELECT_TARGET')); return; }
-  let targetIp = handoffTargetIp;
-  let targetName = handoffSpeakerName(targetIp);
-  let btn = document.getElementById('btnExecuteHandoff');
-  let hMsg = document.getElementById('handoffStatusMsg');
-
-  if (btn) btn.disabled = true;
-  if (hMsg) {
-    hMsg.style.display = 'block';
-    hMsg.style.color = '#00ffcc';
-    hMsg.innerHTML = '⏳ ' + t('HANDOFF_TRANSFERRING') + '<b>' + escHtml(targetName) + '</b>...';
-  }
-
-  fetch(`bose.php?action=room_handoff&from_ip=${encodeURIComponent(currentIp)}&to_ip=${encodeURIComponent(targetIp)}&t=${Date.now()}`)
-    .then(r => r.text())
-    .then(txt => {
-      if (btn) btn.disabled = false;
-      if (txt.includes('OK')) {
-        if (hMsg) {
-          hMsg.style.color = '#00ff66';
-          hMsg.innerHTML = '✅ ' + t('HANDOFF_SUCCESS');
-        }
-        let sel = document.getElementById('speakerSelect');
-        if (sel) {
-          sel.value = targetIp;
-          if (typeof sel.onchange === 'function') sel.onchange();
-          else sel.dispatchEvent(new Event('change'));
-        }
-        setTimeout(() => {
-          closeOptModal();
-        }, 1500);
-      } else {
-        if (hMsg) {
-          hMsg.style.color = '#ff4444';
-          hMsg.innerHTML = '❌ ' + t('HANDOFF_ERROR') + escHtml(txt);
-        }
-      }
-    })
-    .catch(err => {
-      if (btn) btn.disabled = false;
-      if (hMsg) {
-        hMsg.style.color = '#ff4444';
-        hMsg.innerHTML = '❌ ' + t('HANDOFF_ERROR') + escHtml(err);
-      }
-    });
 }
 function closeRadioModal() {
   let modal = document.getElementById('radioModal');
@@ -4735,6 +4503,7 @@ currentEspActivePreset = 0;
 currentActiveContextUri = "";
 currentStationUrl = "";
 isSlave = false;
+if (!nodeXfer.busy) { nodeMode = 'link'; nodeXfer.msg = ''; }
 closeSptMenu();
 updateActivePresetDisplay();
 updateToolSpeakerStatus();
@@ -4755,6 +4524,7 @@ loadPresetsInfo(select.value, curSpk ? curSpk.mac : '');
 pollAll(true);
 };
 await pollNetworkRadar();
+stLookForNewSpeakers(false);
 updateDropdownNames();
 pollAll(true);
 let initSpk = allSpeakers.find(s => s.ip === select.value);
@@ -5060,6 +4830,7 @@ function stOnResume(why) {
     stWsSyncAux();
     pollCycle();
     pollAll(true);
+    stLookForNewSpeakers(true);
   }, 250);
 }
 window.stOnResume = stOnResume;
@@ -5387,6 +5158,28 @@ if (s.indexOf("AUX") !== -1 || s.indexOf("STORED") !== -1 || s.indexOf("AIRPLAY"
 return "ON";
 }
 
+// The ESP32 searches in the background when the page opens or comes back; read its list a few times so a new speaker shows up in seconds.
+let stLookAt = 0, stLookTimers = [];
+function stLookForNewSpeakers(ask) {
+  if (Date.now() - stLookAt < 10000) return;
+  stLookAt = Date.now();
+  if (ask) fetch('radar.php?t=' + Date.now()).catch(() => {});
+  stLookTimers.forEach(clearTimeout);
+  stLookTimers = [2000, 4000, 6500, 10000].map(ms => setTimeout(() => { if (!isToggling) pollNetworkRadar(); }, ms));
+}
+// Offline speakers leave the selector and the node panel and return on their own. The selected one stays, in grey.
+function dropOfflineSpeakers(data) {
+  const sel = document.getElementById('speakerSelect');
+  const norm = m => (m || '').replace(/:/g, '').toUpperCase();
+  const isOff = s => data.some(x => x.isOffline && x.ip === s.ip && (!norm(s.mac) || !norm(x.mac) || norm(x.mac) === norm(s.mac)));
+  const cur = sel ? sel.value : '';
+  allSpeakers = allSpeakers.filter(s => {
+    if (s.ip === cur || !isOff(s)) return true;
+    if (sel) Array.from(sel.options).forEach(o => { if (o.value === s.ip) o.remove(); });
+    return false;
+  });
+  if (sel) { const c = allSpeakers.find(s => s.ip === cur); sel.classList.toggle('spk-off', !!(c && isOff(c))); }
+}
 async function pollNetworkRadar() {
 try {
 const res = await fetch(`bose.php?action=get_network_radar&t=${Date.now()}`);
@@ -5421,6 +5214,7 @@ data.forEach(item => {
     sel.value = cur || ns.ip;
   }
 });
+dropOfflineSpeakers(data);
 try { if (typeof window.stWsSyncAux === 'function') window.stWsSyncAux(); } catch (e) {}
 let rSeenMacs = new Set();
 let rSeenIps = new Set();
@@ -5724,8 +5518,99 @@ function handleZoneClick(e, sIP, isMember, el) {
   toggleSlave(sIP, isMember);
 }
 
+// Tap the LINK_NODE_ title to switch to TRANSFER_NODE_; then one tap on another speaker sends it the music.
+// Taps act when the finger is lifted; touches under 50 ms or that slide more than 12 px are ignored.
+let nodeMode = 'link', nodeXfer = { busy: false, msg: '', err: false, timer: null, t0: 0, x: 0, y: 0 };
+function nodeTapStart(e, el) {
+  nodeXfer.t0 = (e.touches.length === 1) ? Date.now() : 0;
+  nodeXfer.x = e.touches[0].clientX; nodeXfer.y = e.touches[0].clientY;
+  if (nodeXfer.t0) el.classList.add('node-tap');
+}
+function nodeTapCancel(el) { nodeXfer.t0 = 0; el.classList.remove('node-tap'); }
+function nodeTapMove(e, el) {
+  const p = e.touches[0];
+  if (nodeXfer.t0 && (Math.abs(p.clientX - nodeXfer.x) > 12 || Math.abs(p.clientY - nodeXfer.y) > 12)) nodeTapCancel(el);
+}
+function nodeTapEnd(e, el) {
+  const ok = nodeXfer.t0 && (Date.now() - nodeXfer.t0) >= 50;
+  if (e.cancelable) e.preventDefault(); // no extra click from the browser
+  nodeTapCancel(el);
+  if (ok && navigator.vibrate) { try { navigator.vibrate(20); } catch (err) {} }
+  return !!ok;
+}
+function toggleNodeMode() {
+  if (nodeXfer.busy) return;
+  nodeMode = (nodeMode === 'link' && !isSlave) ? 'transfer' : 'link';
+  nodeXfer.msg = '';
+  const wasToggling = isToggling; isToggling = false; // also switches while a zone is being built
+  renderZoneList(); isToggling = wasToggling;
+}
+function nodeXferSay(msg, err) {
+  nodeXfer.msg = msg; nodeXfer.err = !!err;
+  clearTimeout(nodeXfer.timer);
+  if (msg && !nodeXfer.busy) nodeXfer.timer = setTimeout(() => { nodeXfer.msg = ''; renderZoneList(); }, 5000);
+  renderZoneList();
+}
+function renderNodeTitle() {
+  const el = document.getElementById('lbl_link_node_title');
+  if (!el) return;
+  if (isSlave && !nodeXfer.busy) nodeMode = 'link';
+  const tr = (nodeMode === 'transfer');
+  el.innerText = tr ? 'TRANSFER_NODE_' : 'LINK_NODE_';
+  el.classList.toggle('transfer', tr);
+  el.classList.toggle('clickable', !isSlave);
+}
+function renderTransferList(list) {
+  const src = getCurrentIP(), can = handoffIsPlaying(src);
+  const note = (txt, col) => `<div style="font-size:10px; color:${col}; text-align:center; margin-bottom:8px; letter-spacing:0.6px;">${txt}</div>`;
+  if (nodeXfer.busy) { list.innerHTML = note(nodeXfer.msg, '#00ffcc'); return; }
+  let html = nodeXfer.msg ? note(nodeXfer.msg, nodeXfer.err ? '#ff4444' : '#00ff66')
+    : can ? ''
+          : note('Nothing to transfer on ' + escHtml(handoffSpeakerName(src)), '#777');
+  let n = 0;
+  allSpeakers.forEach(s => {
+    if (!s.ip || s.ip === src) return;
+    const r = handoffRadarOf(s.ip);
+    if (r && r.isOffline) return;
+    n++;
+    const locked = !!(r && r.isSlave), ok = can && !locked;
+    html += `<div class="zone-item control-ui transfer-opt" style="${ok ? '' : 'opacity:0.45; cursor:not-allowed;'}" ${ok ? `ontouchstart="nodeTapStart(event, this)" ontouchmove="nodeTapMove(event, this)" ontouchcancel="nodeTapCancel(this)" ontouchend="if (nodeTapEnd(event, this)) doNodeTransfer('${s.ip}')" oncontextmenu="return false;" onclick="doNodeTransfer('${s.ip}')"` : ''}>`
+          + `<span>${locked ? '🔒' : '⇄'}</span> ${escHtml(s.name)}`
+          + `<div class="xfer-hint" style="margin-left:auto; font-size:9.5px; color:#ffaa00; letter-spacing:0.8px;">${ok ? 'SEND' : ''}</div></div>`;
+  });
+  if (!n) html += note(t('HANDOFF_NO_TARGETS'), '#777');
+  list.innerHTML = html;
+}
+async function doNodeTransfer(toIp) {
+  const fromIp = getCurrentIP();
+  if (nodeXfer.busy || !fromIp || fromIp === toIp || !handoffIsPlaying(fromIp)) return;
+  nodeXfer.busy = true;
+  nodeXferSay('⏳ ' + t('HANDOFF_TRANSFERRING') + '<b>' + escHtml(handoffSpeakerName(toIp)) + '</b>...');
+  let ok = false, txt = '';
+  try {
+    const res = await fetch(`bose.php?action=room_handoff&from_ip=${encodeURIComponent(fromIp)}&to_ip=${encodeURIComponent(toIp)}&t=${Date.now()}`);
+    txt = await res.text(); ok = res.ok && txt.includes('OK');
+  } catch (e) { txt = String(e); }
+  nodeXfer.busy = false;
+  if (!ok) { nodeXferSay('❌ ' + t('HANDOFF_ERROR') + escHtml(txt), true); return; }
+  nodeMode = 'link'; nodeXfer.msg = '';
+  const sel = document.getElementById('speakerSelect');
+  if (sel && sel.value === fromIp) { // another speaker was picked meanwhile: leave it
+    sel.value = toIp;
+    if (typeof sel.onchange === 'function') sel.onchange(); else sel.dispatchEvent(new Event('change'));
+  }
+  renderZoneList();
+}
+
 function renderZoneList() {
 if (isToggling) return;
+renderNodeTitle();
+if (nodeMode === 'transfer') {
+  updateLinkNodeVisibility();
+  const tl = document.getElementById('zoneList');
+  if (tl && !(nodeXfer.t0 && Date.now() - nodeXfer.t0 < 3000)) renderTransferList(tl); // not while a finger is down
+  return;
+}
 updateLinkNodeVisibility();
 const list = document.getElementById('zoneList');
 if (!list) return;

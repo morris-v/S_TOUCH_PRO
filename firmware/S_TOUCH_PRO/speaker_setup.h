@@ -333,17 +333,47 @@ void speakerSetupTick() {
 static WiFiUDP ssdpBg;
 static bool ssdpBgOpen = false;
 static unsigned long ssdpBgLastSend = 0;
-static String ssdpBgTried = "";
 static std::vector<String> ssdpBgQueue;
 
+// A device that does not answer /info may still be booting: retry after 5 s, 15 s and 60 s, then every 10 min.
+// A device that answers but is not a SoundTouch speaker is asked again only after 10 min.
+struct SsdpTried { String ip; unsigned long at; uint8_t fails; };
+static SsdpTried ssdpBgTried[10];
+
+static SsdpTried* ssdpBgFindTried(const String& ip) {
+  for (auto& t : ssdpBgTried) if (t.ip == ip) return &t;
+  return nullptr;
+}
 static bool ssdpBgRecentlyTried(const String& ip, unsigned long now) {
-  int a = ssdpBgTried.indexOf("," + ip + "=");
-  if (a == -1) return false;
-  int b = ssdpBgTried.indexOf(',', a + 1);
-  unsigned long t = strtoul(ssdpBgTried.substring(a + ip.length() + 2, b == -1 ? ssdpBgTried.length() : b).c_str(), nullptr, 10);
-  if (now - t < 600000UL) return true;
-  ssdpBgTried.remove(a, (b == -1 ? ssdpBgTried.length() : b) - a);
-  return false;
+  SsdpTried* t = ssdpBgFindTried(ip);
+  if (!t) return false;
+  unsigned long wait = (t->fails <= 1) ? 5000UL : (t->fails == 2) ? 15000UL : (t->fails == 3) ? 60000UL : 600000UL;
+  return now - t->at < wait;
+}
+static void ssdpBgNoteTry(const String& ip, unsigned long now, bool longWait) {
+  SsdpTried* t = ssdpBgFindTried(ip);
+  if (!t) {
+    t = &ssdpBgTried[0];
+    for (auto& c : ssdpBgTried) {
+      if (c.ip.length() == 0) { t = &c; break; }
+      if (now - c.at > now - t->at) t = &c;
+    }
+    t->ip = ip; t->fails = 0;
+  }
+  t->at = now;
+  if (longWait) t->fails = 4;
+  else if (t->fails < 4) t->fails++;
+}
+
+// Short search burst when the WebApp is opened or comes back: 4 requests, 1.2 s apart (Wi-Fi may drop multicast).
+// It only schedules them; loopSsdpDiscovery() sends them and reads the answers.
+static uint8_t ssdpBurstLeft = 0;
+void ssdpKickDiscovery() {
+  static unsigned long lastKick = 0;
+  unsigned long now = millis();
+  if (lastKick != 0 && now - lastKick < 8000UL) return;
+  lastKick = now;
+  ssdpBurstLeft = 4;
 }
 
 void loopSsdpDiscovery() {
@@ -353,8 +383,10 @@ void loopSsdpDiscovery() {
 
   extern volatile unsigned long lastWebActivityTime;
   unsigned long every = (now - lastWebActivityTime < 30000UL) ? 20000UL : 60000UL;
+  if (ssdpBurstLeft > 0) every = 1200UL;
   if (ssdpBgLastSend == 0 || now - ssdpBgLastSend >= every) {
     ssdpBgLastSend = now;
+    if (ssdpBurstLeft > 0) ssdpBurstLeft--;
     ssdpBg.beginPacket(IPAddress(239, 255, 255, 250), 1900);
     ssdpBg.print("M-SEARCH * HTTP/1.1\r\nHost: 239.255.255.250:1900\r\nMan: \"ssdp:discover\"\r\nMX: 1\r\n"
                  "ST: urn:schemas-upnp-org:device:MediaRenderer:1\r\n\r\n");
@@ -369,7 +401,10 @@ void loopSsdpDiscovery() {
     if (ip == WiFi.localIP().toString()) continue;
     bool known = false;
     for (int i = 0; i < radarSpeakerCount; i++) {
-      if (radarSpeakers[i].ip == ip) { known = !radarSpeakers[i].isOffline; break; }
+      if (radarSpeakers[i].ip == ip) { // still without its name = ask it too
+        known = !radarSpeakers[i].isOffline && radarSpeakers[i].name.length() && radarSpeakers[i].name != "Bose SoundTouch";
+        break;
+      }
     }
     if (known || ssdpBgRecentlyTried(ip, now)) continue;
     bool q = false;
@@ -387,14 +422,15 @@ void loopSsdpDiscovery() {
   h.end();
   int a = info.indexOf("deviceID=\"");
   if (a == -1) {
-    if (ssdpBgTried.length() > 600) ssdpBgTried = "";
-    ssdpBgTried += "," + ip + "=" + String(now);
+    ssdpBgNoteTry(ip, now, c > 0);
     return;
   }
+  if (SsdpTried* t = ssdpBgFindTried(ip)) { t->ip = ""; t->fails = 0; }
   String mac = info.substring(a + 10, info.indexOf('"', a + 10));
   String name = "";
   int n1 = info.indexOf("<name>"), n2 = info.indexOf("</name>");
   if (n1 != -1 && n2 > n1) name = info.substring(n1 + 6, n2);
+  if (name.length() == 0 || name == "Bose SoundTouch") ssdpBgNoteTry(ip, now, true); // that is its real name: do not keep asking
   registerRadarSpeaker(ip, name, mac);
   addSystemLog("RADAR", "🔎 Speaker found on the network (SSDP): '" + name + "' " + ip);
 }

@@ -32,7 +32,10 @@ String speakerSpotifyAccount(const String& ip, bool fresh = false) {
   if (ip.length() < 7) return "";
   NativeSpkCache& c = nativeSpkCache[ip];
   if (!fresh && c.acctOk && millis() - c.acctMs < NATIVE_ACCT_TTL_MS) return c.acct;
+  extern bool isSpeakerConfirmedOfflineByRadar(const String& ip);
+  if (isSpeakerConfirmedOfflineByRadar(ip)) return c.acctOk ? c.acct : "";
   HTTPClient h;
+  h.setConnectTimeout(1000);
   h.begin("http://" + ip + ":8090/sources");
   h.setTimeout(1500);
   int code = h.GET();

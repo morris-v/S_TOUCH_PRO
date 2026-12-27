@@ -757,6 +757,7 @@ void iniciarApp() {
             if (radarSpeakers[i].mac == id && radarSpeakers[i].ip == clientIp) { alive = !radarSpeakers[i].isOffline; break; }
           if (!alive) {
             registerRadarSpeaker(clientIp, "", id);
+            { extern void ssdpKickDiscovery(); ssdpKickDiscovery(); }
             addSystemLog("RADAR", "🔎 Speaker " + id + " reported itself to Marge from " + clientIp + " -> added to the radar");
           }
         }

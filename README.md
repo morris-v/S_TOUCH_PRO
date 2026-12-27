@@ -22,7 +22,7 @@ S_TOUCH_PRO is firmware for an ESP32-C3 SuperMini or ESP32-S3 SuperMini board. O
 - **Spotify** on the speakers' own Spotify module, without a phone;
 - **internet radio** (Radio-Browser.info catalogue, custom stream URLs);
 - **alarms** per speaker with a gentle volume ramp and auto-off;
-- **multiroom** zones, **room handoff** ("follow me"), sleep timer, standby clock, safe volume, bass, Bluetooth pairing;
+- **multiroom** zones, **music transfer** between rooms (TRANSFER_NODE_), sleep timer, standby clock, safe volume, bass, Bluetooth pairing;
 - automatic recovery after power cuts, router restarts and IP changes, with a status light and logs;
 - a complete, mobile-friendly **WebApp** at `http://soundtouch.local`, with nothing to install;
 - full compatibility with the original **Bose® SoundTouch® app**: you can keep using it. Both work side by side, independently, without affecting each other.

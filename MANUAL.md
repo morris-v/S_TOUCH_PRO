@@ -1,6 +1,6 @@
 # S_TOUCH_PRO user manual
 
-Version V15.0.1. This manual covers every screen and option of the S_TOUCH_PRO WebApp.
+Version V15.0.2. This manual covers every screen and option of the S_TOUCH_PRO WebApp.
 In the WebApp and in this manual, **STPro** is short for S_TOUCH_PRO.
 
 **No technical experience needed.** You do not need to know anything about boards or programming: follow the steps in order and everything is explained. If you can set up a new phone, you can do this.
@@ -159,7 +159,7 @@ The older manual wizard (**Wizard: add new speaker**) is still available for spe
 
 From top to bottom:
 
-- **Speaker selector**: the speaker you control. The list is found automatically (SSDP).
+- **Speaker selector**: the speaker you control. The list is found automatically (SSDP); opening the WebApp, or coming back to it, also starts a search. A speaker that is unplugged leaves the list after a short while and returns by itself when it is back. If it is the selected one, it stays in grey until you choose another.
 - **Power** button (⏻): turns the selected speaker on or off.
 - **Now playing**: cover, title, artist and source. A ⏰ badge appears when that speaker has an alarm on; tap it to see or change the alarm.
 - **Playback**: previous, play/pause, next, shuffle and repeat (Spotify), and a time bar you can hide.
@@ -168,8 +168,8 @@ From top to bottom:
 - **Physical presets (1–6)** and, if enabled, **Extra presets (11–66)**. The extra presets exist only in the WebApp, not on the speaker buttons.
 - **SET** button: save mode for presets (see section 8).
 - **Spotify search** and **My playlists**.
-- **Link Node** panel: multiroom zones (hidden automatically with only one speaker).
-- **🎛️ Options & comfort**: sleep timer, room handoff, alarm, clock, safe volume, bass and Bluetooth.
+- **Link Node** panel: multiroom zones (hidden automatically with only one speaker). Tap its title to move the music to another speaker (see section 11).
+- **🎛️ Options & comfort**: sleep timer, alarm, clock, safe volume, bass and Bluetooth.
 - **⚙ Settings**.
 
 ## 8. Presets
@@ -220,13 +220,17 @@ The **Link Node** panel groups speakers into a zone:
 
 **Settings > Multiroom & Link Node > Link Node panel**: *Automatic* (hidden with only one speaker), *Always visible* or *Always hidden*.
 
+### Move the music to another speaker (TRANSFER_NODE_)
+
+1. Select the speaker that is playing.
+2. Tap the **LINK_NODE_** title. It changes to **TRANSFER_NODE_** and the other speakers get an amber frame.
+3. Tap the speaker that should continue. It takes over the same track at the same position (or the same radio station), and the first speaker goes to standby.
+
+The transfer takes about 15 seconds; the WebApp does not respond during that time. Tap the title again to go back to **LINK_NODE_** without moving anything. Bluetooth and AUX cannot be transferred, and neither can a speaker that is a slave in a zone. If the panel is set to *Always hidden*, this function is hidden too.
+
 ## 12. Options and comfort
 
 Open **🎛️ Options & comfort** on the main screen.
-
-### Room handoff (follow me)
-
-Moves what is playing from one speaker (FROM) to another (TO): the same track at the same position. The source speaker then goes to standby and shows its clock. Tap FROM or TO to change speakers, then **Transfer music now**.
 
 ### Sleep timer
 

@@ -2,7 +2,7 @@
 #define STPRO_VERSION_H
 
 // Single source of the firmware version (boot log, /api/sysinfo, /info, OTA page and WebApp).
-#define STPRO_VERSION "V15.0.1"
+#define STPRO_VERSION "V15.0.2"
 
 // Only the native SoundTouch mode is built (presets live in the speaker, the ESP32 is its local server).
 #define STPRO_BOSE_ONLY true

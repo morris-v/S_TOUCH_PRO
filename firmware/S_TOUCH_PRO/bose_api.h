@@ -937,13 +937,43 @@ void updateRadioMetadataCache(const String& streamUrl) {
   }
 }
 
+// A page left open in another home (same soundtouch.local name) can ask about a speaker that is not here. An address from
+// another subnet that is not in the list yet is only accepted if it answers on port 8090, so setups with several subnets keep working.
+bool stpIpOtherNet(const String& ip) {
+  IPAddress a;
+  uint32_t me = (uint32_t)WiFi.localIP(), mask = (uint32_t)WiFi.subnetMask();
+  if (me == 0 || mask == 0 || !a.fromString(ip)) return false;
+  return ((uint32_t)a & mask) != (me & mask);
+}
+bool stpForeignGhost(const String& ip) {
+  static String badIp;
+  static unsigned long badMs = 0;
+  if (!stpIpOtherNet(ip)) return false;
+  for (int i = 0; i < radarSpeakerCount; i++)
+    if (radarSpeakers[i].ip == ip && radarSpeakers[i].mac.length() >= 10) return false; // a real speaker, already known
+  if (badIp == ip && millis() - badMs < 300000UL) return true;
+  IPAddress a;
+  a.fromString(ip);
+  WiFiClient c;
+  bool alive = c.connect(a, 8090, 1500);
+  c.stop();
+  if (alive) return false;
+  if (badIp != ip) {
+    extern void addSystemLog(const String& tag, const String& msg);
+    addSystemLog("RADAR", "🚫 A page asks about " + ip + ", which is on another network and does not answer: not added");
+  }
+  badIp = ip;
+  badMs = millis();
+  return true;
+}
+
 void loopBackgroundRadar() {
   if (radarSpeakerCount == 0) {
     if (bocinas_conocidas.size() > 0) {
       for (const String& kIp : bocinas_conocidas) {
         registerRadarSpeaker(kIp);
       }
-    } else if (last_known_ip != "" && last_known_ip != "UNKNOWN") {
+    } else if (last_known_ip != "" && last_known_ip != "UNKNOWN" && !stpIpOtherNet(last_known_ip)) {
       registerRadarSpeaker(last_known_ip);
     }
     return;
@@ -4311,7 +4341,9 @@ void handleBose() {
     }
   }
 
-  if (ip != "" && ip != "UNKNOWN" && ip.length() >= 7) {
+  bool ghostIp = ip != "UNKNOWN" && ip.length() >= 7 && stpForeignGhost(ip);
+  if (ghostIp && (action == "now_playing" || action == "get_volume")) { serverApp.send(200, "text/xml", ""); return; }
+  if (ip != "" && ip != "UNKNOWN" && ip.length() >= 7 && !ghostIp) {
     last_known_ip = ip;
     preferencias.putString("last_ip", ip);
     gabboListener.registerSpeaker(ip);
@@ -4326,6 +4358,7 @@ void handleBose() {
   String myIp   = WiFi.localIP().toString();
 
   if (action == "get_network_radar") {
+    serverApp.sendHeader("X-STPro-Id", WiFi.macAddress()); // lets the page notice that another STPro answers
     serverApp.send(200, "application/json", getNetworkRadarJson());
     return;
   }

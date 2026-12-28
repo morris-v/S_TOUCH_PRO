@@ -1,6 +1,6 @@
 # S_TOUCH_PRO user manual
 
-Version V15.0.2. This manual covers every screen and option of the S_TOUCH_PRO WebApp.
+Version V15.0.3. This manual covers every screen and option of the S_TOUCH_PRO WebApp.
 In the WebApp and in this manual, **STPro** is short for S_TOUCH_PRO.
 
 **No technical experience needed.** You do not need to know anything about boards or programming: follow the steps in order and everything is explained. If you can set up a new phone, you can do this.

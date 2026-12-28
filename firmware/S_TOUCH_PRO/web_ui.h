@@ -4910,6 +4910,7 @@ if(state === 'REPEAT_ALL') { btn.classList.add('active'); btn.innerText = 'R_ALL
 else if(state === 'REPEAT_ONE') { btn.classList.add('active'); btn.innerText = 'R_ONE'; }
 else { btn.classList.remove('active'); btn.innerText = 'RPT'; }
 }
+let npKeep = { ip: "", ms: 0 };
 async function pollAll(forceRedraw = false, wsNpText = null) {
 const ip = getCurrentIP(); if (!ip) return;
 try { if (typeof window.stWsEnsure === 'function') window.stWsEnsure(); } catch (e) {}
@@ -4919,6 +4920,10 @@ let npText;
 if (wsNpText) npText = wsNpText;
 else { const npRes = await fetch(`bose.php?action=now_playing&ip=${ip}&t=${Date.now()}`); npText = await npRes.text(); }
 const npXml = new DOMParser().parseFromString(npText, "text/xml");
+// An empty answer means the speaker was slow, not that it is off: keep the last data for up to 15 s and wait for the next
+// poll. A real STANDBY, or choosing another speaker, still changes at once.
+if (npXml.querySelector("nowPlaying")) { npKeep.ip = ip; npKeep.ms = Date.now(); }
+else if (npKeep.ip === ip && Date.now() - npKeep.ms < 15000) { await pollNetworkRadar(); return; }
 let source = npXml.documentElement?.getAttribute("source") || npXml.querySelector("nowPlaying")?.getAttribute("source") || npXml.querySelector("ContentItem")?.getAttribute("source") || "";
 globalSource = source;
 let track = (npXml.querySelector("track")?.textContent || "").trim();
@@ -5180,9 +5185,24 @@ function dropOfflineSpeakers(data) {
   });
   if (sel) { const c = allSpeakers.find(s => s.ip === cur); sel.classList.toggle('spk-off', !!(c && isOff(c))); }
 }
+// Another STPro answers (the page stayed open and now runs in another home with the same soundtouch.local): the speakers
+// this page knows are not from here, so it reloads itself (at most once every 10 min).
+let stproId = null;
+function stproChanged(res) {
+  const id = res.headers.get('X-STPro-Id') || '';
+  if (stproId === null) { stproId = id; return false; }
+  if (id === stproId) return false;
+  try {
+    if (Date.now() - (parseInt(sessionStorage.getItem('stpro_swap')) || 0) < 600000) return false;
+    sessionStorage.setItem('stpro_swap', String(Date.now()));
+  } catch (e) { return false; }
+  location.reload();
+  return true;
+}
 async function pollNetworkRadar() {
 try {
 const res = await fetch(`bose.php?action=get_network_radar&t=${Date.now()}`);
+if (res.ok && stproChanged(res)) return;
 if (res.ok) {
 const data = await res.json();
 if (Array.isArray(data)) {
